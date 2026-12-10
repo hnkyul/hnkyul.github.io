@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hankyul Jo</title>
+<meta name="description" content="Hankyul Jo — undergraduate researcher in computer vision at Kyungpook National University.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Hankyul Jo">
+<meta property="og:description" content="Undergraduate researcher in computer vision at Kyungpook National University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F2F0EB; --ink:#111111; --soft:#6B6862; --line:#D9D5CC; --mark:#E4E0D6; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#111111; --ink:#EDEBE6; --soft:#8C8983; --line:#2A2927; --mark:#1D1C1B; } }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin:0; color:var(--ink); font-family:"Geist", system-ui, sans-serif; font-weight:300; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  main { max-width: 680px; margin: 0 auto; padding: 96px 28px 120px; }
+  a { color:inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
+  a:hover { text-decoration-color: var(--ink); }
+  header { display:grid; grid-template-columns: 1fr 128px; gap:40px; align-items:start; margin-bottom:8px; }
+  h1 { font-weight:600; font-size:40px; line-height:1.1; letter-spacing:-0.035em; margin:0; }
+  .role { font-size:14px; color:var(--soft); margin-top:10px; margin-bottom:30px; }
+  .photo { width:128px; aspect-ratio: 4/5; object-fit:cover; object-position: 50% 20%; border-radius:6px; display:block; background:var(--mark); }
+  .lead p { margin:0 0 14px; }
+  .lead strong { font-weight:500; }
+  nav.links { font-size:14.5px; font-weight:400; margin-top:22px; display:flex; gap:22px; }
+  section { margin-top:72px; }
+  h2 { font-weight:500; font-size:13px; letter-spacing:.01em; color:var(--soft); margin:0 0 6px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  .row { display:grid; grid-template-columns: 132px 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .when { font-size:14px; color:var(--soft); padding-top:2px; font-variant-numeric: tabular-nums; }
+  .what b { font-weight:500; }
+  .what .sub { color:var(--soft); font-size:14.5px; }
+  .todo { color:var(--soft); font-style:italic; }
+  footer { margin-top:96px; font-size:13px; color:var(--soft); display:flex; justify-content:space-between; }
+  @media (max-width:560px){ main{padding:64px 22px 88px} h1{font-size:32px} .row{grid-template-columns:1fr; gap:2px} .when:empty{display:none} header{grid-template-columns:1fr 92px; gap:20px} .photo{width:92px} }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Hankyul Jo</h1>
+      <div class="role">Computer Vision · Kyungpook National University</div>
+      <div class="lead">
+        <p>I’m an undergraduate student at <a href="https://en.knu.ac.kr">Kyungpook National University</a>, majoring in Computer Science with a double major in Statistics, and an undergraduate researcher at AIR Lab, advised by Prof. Jaehyup Lee.</p>
+        <p>I work on <strong>video anomaly detection</strong> and <strong>deepfake detection</strong>. I care about models that stay reliable on manipulations and scenes they have never seen.</p>
+      </div>
+      <nav class="links"><a href="mailto:ys081302@gmail.com">Email</a><a href="https://github.com/hnkyul">GitHub</a></nav>
+    </div>
+    <img class="photo" src="prof_pic.jpg" alt="Hankyul Jo">
+  </header>
+
+  <section>
+    <h2>News</h2>
+    <div class="row"><div class="when">Dec 2026</div><div class="what">Released code for <a href="https://github.com/hnkyul/vehicle-damage-ad">vehicle damage anomaly detection</a>, a course project on reference-based damage localization.</div></div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="row"><div class="when">2026</div><div class="what"><b>Vehicle Damage Anomaly Detection from Return Videos</b><br><span class="sub">Pre-captured reference, pose with continuity correction, Siamese U-Net scorer, 3D aggregation. <a href="https://github.com/hnkyul/vehicle-damage-ad">Code</a></span></div></div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row"><div class="when"></div><div class="what"><b>Kyungpook National University</b><br><span class="sub">B.S. in Computer Science, double major in Statistics · Daegu, South Korea</span></div></div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="row"><div class="when"></div><div class="what"><b>Undergraduate Researcher</b>, AIR Lab<br><span class="sub">Kyungpook National University · advised by Prof. Jaehyup Lee<br>Video anomaly detection, deepfake detection</span></div></div>
+  </section>
+
+  <footer><span>© 2026 Hankyul Jo</span><span>Daegu, South Korea</span></footer>
+</main>
+</body>
+</html>

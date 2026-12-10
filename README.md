@@ -1,18 +1,7 @@
 # hnkyul.github.io
 
-Source for my personal website: **https://hnkyul.github.io**
+Source for my personal page: **https://hnkyul.github.io**
 
-I am an undergraduate student at Kyungpook National University (Computer Science, double major in Statistics) and an undergraduate researcher at AIR Lab. My research interests are in Computer Vision, with a focus on Video Anomaly Detection and Deepfake Detection.
+A single static page: `index.html`, `prof_pic.jpg` and `favicon.png`. No build step. GitHub Pages serves the `main` branch as is.
 
-## Structure
-
-- `_pages/` — site pages (about, publications)
-- `_bibliography/` — publication list
-- `_config.yml` — site settings
-- `assets/` — images and static files
-
-Pushing to `main` builds the site with GitHub Actions and publishes it from the `gh-pages` branch.
-
-## Credits
-
-Built with [al-folio](https://github.com/alshedivat/al-folio), a Jekyll starter for academic websites (MIT License, see `LICENSE`).
+The previous al-folio based site is kept on the `al-folio-backup` branch.

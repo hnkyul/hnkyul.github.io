@@ -12,14 +12,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --paper:#F2F0EB; --ink:#111111; --soft:#6B6862; --line:#D9D5CC; --mark:#E4E0D6; }
-  @media (prefers-color-scheme: dark) { :root { --paper:#111111; --ink:#EDEBE6; --soft:#8C8983; --line:#2A2927; --mark:#1D1C1B; } }
+  :root { --paper:#F2F0EB; --ink:#111111; --soft:#6B6862; --line:#D9D5CC; --mark:#E4E0D6; --accent:#2440E0; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#111111; --ink:#EDEBE6; --soft:#8C8983; --line:#2A2927; --mark:#1D1C1B; --accent:#8FA2FF; } }
   * { box-sizing: border-box; }
   html { background: var(--paper); }
   body { margin:0; color:var(--ink); font-family:"Geist", system-ui, sans-serif; font-weight:300; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
   main { max-width: 680px; margin: 0 auto; padding: 96px 28px 120px; }
-  a { color:inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
-  a:hover { text-decoration-color: var(--ink); }
+  a { color:var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
+  a:hover { text-decoration-color: var(--accent); }
+  ::selection { background: var(--accent); color: var(--paper); }
   header { display:grid; grid-template-columns: 1fr 128px; gap:40px; align-items:start; margin-bottom:8px; }
   h1 { font-weight:600; font-size:40px; line-height:1.1; letter-spacing:-0.035em; margin:0; }
   .role { font-size:14px; color:var(--soft); margin-top:10px; margin-bottom:30px; }
@@ -28,7 +29,9 @@
   .lead strong { font-weight:500; }
   nav.links { font-size:14.5px; font-weight:400; margin-top:22px; display:flex; gap:22px; }
   section { margin-top:72px; }
-  h2 { font-weight:500; font-size:13px; letter-spacing:.01em; color:var(--soft); margin:0 0 6px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+  h2 { font-weight:500; font-size:13px; letter-spacing:.01em; color:var(--soft); margin:0 0 6px; padding-bottom:12px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:9px; }
+  h2::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .now { color:var(--accent); }
   .row { display:grid; grid-template-columns: 168px 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
   .when { font-size:14px; white-space:nowrap; color:var(--soft); padding-top:2px; font-variant-numeric: tabular-nums; }
   .what b { font-weight:500; }
@@ -42,7 +45,7 @@
 <main>
   <header>
     <div>
-      <h1>Hankyul Jo</h1>
+      <h1>Hankyul Jo<span class="now">.</span></h1>
       <div class="role">Computer Vision · Kyungpook National University</div>
       <div class="lead">
         <p>I’m an undergraduate student at <a href="https://en.knu.ac.kr">Kyungpook National University</a>, majoring in Computer Science with a double major in Statistics, and an undergraduate researcher at AIR Lab, advised by Prof. Jaehyup Lee.</p>
@@ -66,12 +69,12 @@
 
   <section>
     <h2>Education</h2>
-    <div class="row"><div class="when">2022 – 2027<br>(expected)</div><div class="what"><b>Kyungpook National University</b><br><span class="sub">B.S. in Computer Science, double major in Statistics · Daegu, South Korea</span></div></div>
+    <div class="row"><div class="when">Feb 2022 – Aug 2027</div><div class="what"><b>Kyungpook National University</b><br><span class="sub">B.S. in Computer Science, double major in Statistics (expected)<br>Daegu, South Korea</span></div></div>
   </section>
 
   <section>
     <h2>Experience</h2>
-    <div class="row"><div class="when">Mar 2026 – Present</div><div class="what"><b>Undergraduate Student Researcher</b>, AIR Lab<br><span class="sub">Kyungpook National University · advised by Prof. Jaehyup Lee<br>Computer vision: video anomaly detection, super-resolution</span></div></div>
+    <div class="row"><div class="when">Mar 2026 – <span class="now">Present</span></div><div class="what"><b>Undergraduate Student Researcher</b>, AIR Lab<br><span class="sub">Kyungpook National University · advised by Prof. Jaehyup Lee<br>Computer vision: video anomaly detection, super-resolution</span></div></div>
     <div class="row"><div class="when">Jan 2025 – Dec 2025</div><div class="what"><b>Undergraduate Student Researcher</b>, Nonparametric Inference Lab<br><span class="sub">Kyungpook National University · Daegu, South Korea</span></div></div>
     <div class="row"><div class="when">Feb 2023 – Jan 2025</div><div class="what"><b>Assistant Laboratory Technician</b>, Kukje Tech<br><span class="sub">Daegu, South Korea</span></div></div>
   </section>

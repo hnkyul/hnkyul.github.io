@@ -17,7 +17,7 @@
   * { box-sizing: border-box; }
   html { background: var(--paper); }
   body { margin:0; color:var(--ink); font-family:"Geist", system-ui, sans-serif; font-weight:300; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-  main { max-width: 680px; margin: 0 auto; padding: 96px 28px 120px; }
+  main { max-width: 760px; margin: 0 auto; padding: 96px 28px 120px; }
   a { color:var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .15s; }
   a:hover { text-decoration-color: var(--accent); }
   ::selection { background: var(--accent); color: var(--paper); }
@@ -29,12 +29,17 @@
   .lead strong { font-weight:500; }
   nav.links { font-size:14.5px; font-weight:400; margin-top:22px; display:flex; gap:22px; }
   section { margin-top:72px; }
-  h2 { font-weight:500; font-size:13px; letter-spacing:.01em; color:var(--soft); margin:0 0 6px; padding-bottom:12px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:9px; }
-  h2::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  h2 { font-weight:600; font-size:20px; letter-spacing:-0.02em; color:var(--ink); margin:0 0 6px; padding-bottom:14px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); }
   .now { color:var(--accent); }
   .row { display:grid; grid-template-columns: 168px 1fr; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
   .when { font-size:14px; white-space:nowrap; color:var(--soft); padding-top:2px; font-variant-numeric: tabular-nums; }
   .what b { font-weight:500; }
+  .org { display:grid; grid-template-columns: 40px 1fr; gap:14px; align-items:start; }
+  .logo { width:40px; height:40px; border-radius:50%; background:#fff; display:grid; place-items:center; overflow:hidden; margin-top:2px; border:1px solid var(--line); }
+  .logo img { width:100%; height:100%; object-fit:cover; }
+  .logo svg { width:24px; height:24px; color:#265B99; }
+  .logo.none { background:transparent; border-color:transparent; }
   .what .sub { color:var(--soft); font-size:14.5px; }
   .todo { color:var(--soft); font-style:italic; }
   footer { margin-top:96px; font-size:13px; color:var(--soft); display:flex; justify-content:space-between; }
@@ -48,7 +53,7 @@
       <h1>Hankyul Jo<span class="now">.</span></h1>
       <div class="role">Computer Vision · Kyungpook National University</div>
       <div class="lead">
-        <p>I’m an undergraduate student at <a href="https://en.knu.ac.kr">Kyungpook National University</a>, majoring in Computer Science with a double major in Statistics, and an undergraduate researcher at AIR Lab, advised by Prof. Jaehyup Lee.</p>
+        <p>I’m an undergraduate student at <a href="https://en.knu.ac.kr">Kyungpook National University</a>, majoring in Computer Science with a double major in Statistics, and an undergraduate researcher at <a href="https://knuair.github.io/">AIR Lab</a>, advised by Prof. Jaehyup Lee.</p>
         <p>I work on <strong>video anomaly detection</strong> and <strong>deepfake detection</strong>. I care about models that stay reliable on manipulations and scenes they have never seen.</p>
       </div>
       <nav class="links"><a href="mailto:ys081302@gmail.com">Email</a><a href="https://github.com/hnkyul">GitHub</a></nav>
@@ -69,14 +74,14 @@
 
   <section>
     <h2>Education</h2>
-    <div class="row"><div class="when">Feb 2022 – Aug 2027</div><div class="what"><b>Kyungpook National University</b><br><span class="sub">B.S. in Computer Science, double major in Statistics (expected)<br>Daegu, South Korea</span></div></div>
+    <div class="row"><div class="when">Feb 2022 – Aug 2027</div><div class="what org"><span class="logo"><img src="knu.png" alt="Kyungpook National University"></span><div><b>Kyungpook National University</b><br><span class="sub">B.S. in Computer Science, double major in Statistics (expected)</span></div></div></div>
   </section>
 
   <section>
     <h2>Experience</h2>
-    <div class="row"><div class="when">Mar 2026 – <span class="now">Present</span></div><div class="what"><b>Undergraduate Student Researcher</b>, AIR Lab<br><span class="sub">Kyungpook National University · advised by Prof. Jaehyup Lee<br>Computer vision: video anomaly detection, super-resolution</span></div></div>
-    <div class="row"><div class="when">Jan 2025 – Dec 2025</div><div class="what"><b>Undergraduate Student Researcher</b>, Nonparametric Inference Lab<br><span class="sub">Kyungpook National University · Daegu, South Korea</span></div></div>
-    <div class="row"><div class="when">Feb 2023 – Jan 2025</div><div class="what"><b>Assistant Laboratory Technician</b>, Kukje Tech<br><span class="sub">Daegu, South Korea</span></div></div>
+    <div class="row"><div class="when">Mar 2026 – <span class="now">Present</span></div><div class="what org"><span class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="8"></circle><path d="M25 43 C 33 35, 43 35, 51 41 S 69 47 76 39" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path><path d="M25 57 C 33 49, 43 49, 51 55 S 69 61 76 53" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path><path d="M25 71 C 33 63, 43 63, 51 69 S 69 75 76 67" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"></path></svg></span><div><b>Undergraduate Student Researcher</b>, <a href="https://knuair.github.io/">AIR Lab</a><br><span class="sub">Advised by Prof. Jaehyup Lee<br>Video anomaly detection, super-resolution</span></div></div></div>
+    <div class="row"><div class="when">Jan 2025 – Dec 2025</div><div class="what org"><span class="logo"><img src="knu.png" alt="Kyungpook National University"></span><div><b>Undergraduate Student Researcher</b>, Nonparametric Inference Lab<br><span class="sub">Kyungpook National University · Daegu, South Korea</span></div></div></div>
+    <div class="row"><div class="when">Feb 2023 – Jan 2025</div><div class="what org"><span class="logo none"></span><div><b>Assistant Laboratory Technician</b>, Kukje Tech<br><span class="sub">Daegu, South Korea</span></div></div></div>
   </section>
 
   <footer><span>© 2026 Hankyul Jo</span><span>Daegu, South Korea</span></footer>

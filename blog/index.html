@@ -81,3 +81,23 @@ scrollTo(0,0)
 }
 onhashchange=show;show()
 </script>
+<style>#extra article{padding:0;width:100%}#extra article h1{font:750 clamp(30px,4vw,46px)/1.3 system-ui}#extra article h2{font:700 25px system-ui}#extra blockquote{margin:25px 0;padding:24px;background:#e3f2eb;border-left:4px solid #007668}#extra article nav a{border:0;padding:3px;text-decoration:underline}</style>
+<script>
+const insights=[['roboact','로봇이 컵을 잡기 전에 실패를 예측할 수 있을까?','2026.12.08','VLA · World Models',[
+['핵심 요약','컵 손잡이를 향해 집게를 뻗는 두 동작이 있습니다. 하나는 손잡이를 통과하고, 다른 하나는 컵을 밀어 넘어뜨립니다. 움직임의 시작만 보면 둘은 꽤 비슷합니다. 로봇은 언제 그 차이를 알아차릴 수 있을까요?','12월 8일 공개된 RoboAct-WorldVLA는 움직이기 전에 여러 행동의 결과를 예상하고, 지시에 더 잘 맞는 후보를 고릅니다. 연구진이 평가한 VLA 모델별 평균 성공률은 3.6~9.0%p 올랐습니다. 이 수치를 읽을 때는 로봇이 무엇을 예측했고 어떤 경험으로 배웠는지를 함께 봐야 합니다.'],
+['1. 시범을 따라 하면 왜 부족할까요?','컵을 잡는 시범에는 대개 한 가지 성공 경로가 담깁니다. 손을 2cm 더 왼쪽으로 뻗었다면 어떤 일이 생겼을지는 보이지 않습니다. 시범 학습만으로는 비슷해 보이는 두 후보 중 어느 쪽이 실패할지 직접 비교할 기회가 적습니다. 컵과 2cm는 이 차이를 설명하기 위한 예시입니다.'],
+['2. 월드 모델은 무엇을 내다볼까요?','후보를 만드는 역할은 VLA가 맡습니다. 월드 모델은 각 후보를 실행했을 때의 변화를 벡터로 예측합니다. 이때 RoboAct-CLIP이 동작의 변화와 물체의 외형을 분리하도록 학습한 표현을 사용합니다. 마지막으로 평가기가 예상한 변화와 언어 지시를 대조합니다.','<figure><div>VLA<br>행동 후보 생성</div><span>→</span><div>월드 모델<br>후보별 변화 예측</div><span>→</span><div>평가기<br>목표와 비교</div></figure>','가령 지시가 “컵을 옆으로 밀어 줘”라면 앞서 실패로 본 동작이 좋은 후보가 될 수도 있습니다. 같은 미래를 예상해도 목표에 따라 평가가 달라지는 이유입니다.'],
+['3. 성공률을 읽는 세 가지 기준','<table><tr><th>확인할 항목</th><th>저자들이 보고한 범위</th></tr><tr><td>평가 환경</td><td>RLBench, ManiSkill3, 실제 로봇 조작</td></tr><tr><td>학습 경험</td><td>시범, 실패 궤적, 대안 행동 후보와 시뮬레이션 보상</td></tr><tr><td>평균 성공률 변화</td><td>평가한 VLA별 +3.6~9.0%p</td></tr></table>','9.0%p는 보고된 평균 개선폭의 상단입니다. 모든 실제 로봇 과제에서 9번씩 더 성공했다는 뜻으로 읽으면 안 됩니다. 또 학습 과정에서 행동 생성기와 평가기를 함께 개선했으므로 전체 상승폭을 미래 예측 모듈 하나의 효과로 돌리기도 어렵습니다.'],
+['4. 비디오 연구와 만나는 지점','생성 영상 탐지에서는 관측된 프레임을 따라가며 움직임이 자연스러운지 살핍니다. 로봇은 아직 관측하지 않은 여러 경로를 비교합니다. 두 문제를 나란히 놓으면 한 가지 질문이 남습니다. 물체의 배경이나 색을 바꿔도 모델은 같은 동작에 비슷한 점수를 줄까요?','이 질문을 검증하려면 외형만 바꾼 영상 쌍과 접촉 순간만 바꾼 영상 쌍을 따로 비교할 수 있습니다. 여기서 제안하는 후속 검증입니다.'],
+['결론','다음 월드 모델 논문을 읽을 때는 먼저 무엇을 예측하는지, 그 예측이 행동 선택을 어떻게 바꾸는지 찾아보세요. 이 연구에서 두 단계를 연결하는 것은 “이 동작 뒤에 일어날 변화가 지시에 맞는가?”라는 질문입니다.','<a href="https://arxiv.org/abs/2612.12818">Zhang et al. (2026), RoboAct-WorldVLA</a> · arXiv 프리프린트의 초록에 보고된 결과를 기준으로 정리했습니다.']
+]]]
+function renderTech(){
+let item=insights.find(x=>x[0]===location.hash.slice(1))
+if(!item&&location.hash!=='#tech')return
+home.hidden=arc.hidden=reader.hidden=true;extra.hidden=false
+document.querySelector('header nav a[href="#tech"]').classList.add('active')
+extra.innerHTML=item?'<article><a href="#tech">테크 인사이트</a><h1>'+item[1]+'</h1><b>'+item[3]+' · 원문 공개 '+item[2]+'</b><nav>'+item[4].map(([h],i)=>'<a href="#'+item[0]+'" onclick="event.preventDefault();extra.querySelectorAll(\'h2\')['+i+'].scrollIntoView()">'+h+'</a>').join('')+'</nav>'+item[4].map(([h,...ps],i)=>'<h2>'+h+'</h2>'+ps.map((s,j)=>s.startsWith('<table')||s.startsWith('<figure')?s:i===0&&j===1?'<blockquote>'+s+'</blockquote>':'<p>'+s+'</p>').join('')).join('')+'</article>':'<b>TECH INSIGHTS</b><h1>테크 인사이트</h1>'+insights.map(([id,h,date,t])=>'<a class="row" href="#'+id+'"><b>'+t+' · 원문 공개 '+date+'</b><h2>'+h+'</h2></a>').join('')+document.querySelector('#plans').innerHTML
+document.title=(item?item[1]:'테크 인사이트')+' · Hankyul'
+scrollTo(0,0)}
+onhashchange=()=>{show();renderTech()};renderTech()
+</script>

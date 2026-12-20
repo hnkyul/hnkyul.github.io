@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hankyul’s Vision Notes</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f7f9f8;color:#102e2a;font:16px system-ui,sans-serif}header,main,footer{width:min(88%,1160px);margin:auto}header,footer,section{display:flex;align-items:center;justify-content:space-between}header{height:90px;border-bottom:1px solid #ccdad6}strong{font:700 21px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}small,b{font:13px monospace;letter-spacing:1px}b{color:#007668}main{position:relative;isolation:isolate;padding:clamp(95px,15vh,190px) 0}canvas{position:absolute;right:0;top:0;width:60%;height:100%;z-index:-1}h1{font:normal clamp(68px,8.5vw,130px)/.93 Georgia;letter-spacing:-.065em;margin:28px 0}i{color:#007668}p{line-height:1.8;color:#465f59;word-break:keep-all}section{border-top:1px solid #bccfc9;padding:25px 0}h2{margin:0;font-size:21px}section span{font-size:15px;color:#526963}footer{padding:28px 0;border-top:1px solid #d4dfdb;color:#516962;font-size:14px}@media(max-width:800px){header small{display:none}canvas{width:100%;height:260px;top:auto;bottom:0}main{padding:65px 0 245px}section{align-items:start;gap:10px;flex-direction:column}p{font-size:15px}}
-</style><header><a href="#all"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#007668" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(-38 17 17)"/><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(38 17 17)"/><circle cx="17" cy="17" r="3" fill="#007668"/></svg>Hankyul</strong></a><small>COMPUTER VISION / RESEARCH BLOG</small></header>
+</style><header><a href="#all"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#007668" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(-38 17 17)"/><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(38 17 17)"/><circle cx="17" cy="17" r="3" fill="#007668"/></svg>Hankyul</strong></a><nav><a href="#reviews">논문 리뷰</a><a href="#tech">테크 인사이트</a><a href="#contact">Contact</a></nav></header>
 <main><canvas aria-hidden="true"></canvas><b>RESEARCH JOURNAL</b><h1>Hankyul’s<br>Vision <i>Notes</i></h1><p>컴퓨터 비전을 공부하고 연구하며 만난<br>질문과 실험, 논문을 기록합니다.</p></main>
 <script>
 const c=document.querySelector('canvas'),g=c.getContext('2d');
@@ -10,8 +10,8 @@ function draw(){let w=c.clientWidth,h=c.clientHeight;c.width=2*w;c.height=2*h;g.
 <style>
 a{color:#006958;text-underline-offset:4px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}nav a{border:1px solid #bccfc9;padding:9px 15px;border-radius:30px;text-decoration:none;font-size:15px}nav a.on,nav a:hover{background:#10574e;color:white}aside,article{margin:auto;width:min(88%,1160px)}article{max-width:760px;padding:55px 0;line-height:1.9;word-break:keep-all}article h1{font:700 clamp(32px,5vw,50px)/1.2 system-ui;letter-spacing:-.045em;margin:22px 0}article h2{font:normal 33px Georgia;margin:46px 0 18px;border-bottom:1px solid #bccfc9;padding-bottom:10px}article p{font-size:17px;color:#253c38}h3{margin:26px 0 4px}article b{letter-spacing:0}figure{margin:24px 0;background:#e6f2ed;padding:22px;display:flex;align-items:center;gap:12px;text-align:center;border-radius:12px}figure div{flex:1;font-size:15px}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #cddbd5}th{background:#e6f2ed}details{padding:15px;border:1px solid #cddbd5}summary{cursor:pointer}.row{display:block;padding:26px 0;border-top:1px solid #bccfc9;text-decoration:none}.row h2{margin:10px 0;color:#102e2a;font-size:clamp(21px,3vw,28px)}.row:hover h2{color:#007668}.row p{margin:0}footer{margin-top:40px}input{width:100%;accent-color:#007668}output{display:block}header a{text-decoration:none} @media(max-width:640px){figure{flex-direction:column}figure span{transform:rotate(90deg)}article{padding-top:30px}nav a{padding:8px 11px}}
 </style>
-<aside id="archive"><h2>논문 리뷰</h2><nav></nav><div id="list"></div><section><h2>다음 공부</h2><span>학습 예정</span></section><div class="row"><b>VLA</b><h2>Vision-Language-Action</h2><p>로봇은 눈앞의 장면과 언어 지시를 어떻게 행동으로 바꿀까?</p></div><div class="row"><b>WORLD MODELS</b><h2>월드 모델</h2><p>행동을 바꾸면 다음 장면이 어떻게 달라질지 예측할 수 있을까?</p></div></aside>
-<article hidden></article><footer>© Hankyul Jo<a href="#all">리뷰 목록</a></footer>
+<aside id="archive"><h2>논문 리뷰</h2><div id="grid"></div><div id="plans" hidden><section><h2>다음 공부</h2><span>학습 예정</span></section><div class="row"><b>VLA</b><h2>Vision-Language-Action</h2><p>로봇은 눈앞의 장면과 언어 지시를 어떻게 행동으로 바꿀까?</p></div><div class="row"><b>WORLD MODELS</b><h2>월드 모델</h2><p>행동을 바꾸면 다음 장면이 어떻게 달라질지 예측할 수 있을까?</p></div></div></aside>
+<div id="reader" hidden><div id="side"></div><article hidden></article></div><footer>© Hankyul Jo<a href="#all">리뷰 목록</a></footer>
 <script>
 const posts=[
 ['fsfm','Deepfake','FSFM','얼굴의 한 부위를 통째로 가리는 이유','눈을 가린 얼굴을 복원하려면 주변에서 어떤 단서를 읽어야 할까?','Wang et al. · CVPR 2025','FSFM: A Generalizable Face Security Foundation Model via Self-Supervised Facial Representation Learning','https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_FSFM_A_Generalizable_Face_Security_Foundation_Model_via_Self-Supervised_Facial_CVPR_2025_paper.pdf',
@@ -46,22 +46,38 @@ const posts=[
 '질문을 읽으면 모델에 무엇을 확인하라고 했는지는 알 수 있다. 실제 점수를 결정한 시각 단서까지 알 수 있을까? 예컨대 사람의 행동을 그대로 둔 채 화면 가장자리의 검은 띠만 바꿔도 점수가 움직인다면, 생성된 설명과 판정 근거가 일치하는지 따로 검토해야 한다.']
 ]
 const art=document.querySelector('article'),home=document.querySelector('main'),arc=document.querySelector('aside')
-function route(){
-let key=location.hash.slice(1)||'all',p=posts.find(x=>x[0]===key)
+function route(key){
+let p=posts.find(x=>x[0]===key)
 art.hidden=!p;home.hidden=arc.hidden=!!p
 document.title=(p?p[2]+' · ':'')+'Hankyul’s Vision Notes'
-if(!p){
-document.querySelector('nav').innerHTML=[['all','전체'],...posts].map(([k,t])=>'<a class="'+(key===k?'on':'')+'" href="#'+k+'">'+t+'</a>'.replace('','')).join('')
-document.querySelectorAll('nav a').forEach((a,i)=>{if(i){a.href='#cat-'+posts[i-1][0];a.className=key==='cat-'+posts[i-1][0]?'on':''}})
-document.querySelector('#list').innerHTML=posts.filter(x=>!key.startsWith('cat-')||key==='cat-'+x[0]).map(([k,t,n,h,d])=>'<a class="row" href="#'+k+'"><b>'+t+' · '+n+'</b><h2>'+h+'</h2><p>'+d+'</p></a>').join('')
-draw();if(location.hash)arc.scrollIntoView();return}
 let [id,t,n,h,d,who,title,url,intro,terms,flow,m1,s1,m2,s2,eq,cap,rows,result,end]=p
-art.innerHTML=`<a href="#all">논문 리뷰</a> / ${t}<h1>${n} · ${h}</h1><a href="${url}" target="_blank" rel="noopener">${title}</a><br>${who}
+art.innerHTML=`<a href="#reviews">논문 리뷰</a> / ${t}<h1>${title}</h1><p>${h}</p><a href="${url}" target="_blank" rel="noopener">논문 원문</a> · ${who}
 <nav>${['Introduction','Method','Experiments','Limitations'].map((v,i)=>'<a href="#'+id+'" onclick="event.preventDefault();art.querySelectorAll(\'h2\')['+i+'].scrollIntoView()">'+v+'</a>').join('')}</nav><h2>Introduction</h2><p>${intro}</p><details><summary>먼저 알아둘 개념</summary>${terms}</details>
 <h2>Method</h2><figure>${flow.map(x=>'<div>'+x+'</div>').join('<span>→</span>')}</figure><h3>1. ${m1}</h3><p>${s1}</p><figure>${eq}</figure>
 ${id==='restrav'?'<label>예시 · 두 이동의 길이를 1로 고정하고 방향 바꾸기<input type="range" min="0" max="180" value="60" oninput="angle(this.value)"></label><svg viewBox="0 0 300 145" width="100%"><path d="M45 125H255" stroke="#aabbb8" stroke-dasharray="4 4"/><path d="M50 125H150" stroke="#102e2a" stroke-width="3"/><path id="seg" stroke="#00977d" stroke-width="4"/></svg><output></output>':''}
-<h3>2. ${m2}</h3><p>${s2}</p><h2>Experiments</h2><p>${cap}</p><table>${rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')}</table><p>${result}</p><h2>Limitations</h2><p>${end}</p><a href="${url}">논문 원문</a> · <a href="#all">전체 리뷰</a>`
+<h3>2. ${m2}</h3><p>${s2}</p><h2>Experiments</h2><p>${cap}</p><table>${rows.map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')}</table><p>${result}</p><h2>Limitations</h2><p>${end}</p><a href="${url}">논문 원문</a> · <a href="#all">홈으로</a>`
 if(id==='restrav')angle(60);scrollTo(0,0)}
 function angle(x){let a=x*Math.PI/180;document.querySelector('#seg').setAttribute('d','M150 125l'+100*Math.cos(a)+' '+(-100*Math.sin(a)));document.querySelector('output').textContent='회전각 '+x+'° · 내적 '+Math.cos(a).toFixed(3)}
-onhashchange=route;route()
+
+</script>
+<style>
+[hidden]{display:none!important}header nav a,header nav a:hover{border:0;background:none;color:#102e2a;padding:8px;font-weight:600}header nav a.active{color:#00846e;box-shadow:0 2px #00846e;border-radius:0}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:24px 0}#grid a{background:white;border:1px solid #d9e4e0;overflow:hidden;border-radius:15px;text-decoration:none;transition:transform .2s}#grid a:hover{transform:translateY(-4px)}#grid div{padding:22px}#grid h2{margin:12px 0;color:#102e2a;line-height:1.42;word-break:keep-all}#grid svg{width:100%;display:block}#reader{display:grid;grid-template-columns:260px minmax(0,1fr);gap:6%;width:min(90%,1170px);margin:auto}#reader article{width:100%;margin:0 auto}#side{position:sticky;top:20px;align-self:start;padding:52px 0;max-height:95vh;overflow:auto}#side details{border:0;border-bottom:1px solid #d3dfdb;padding:16px 0;font-weight:650}#side a{display:block;margin-top:12px;font:400 15px/1.5 system-ui;text-decoration:none;color:#435953;padding:10px}#side a.current{background:#def1ea;color:#00624f;border-radius:6px}#side small{display:block;margin:12px 0}#extra{min-height:55vh;padding:60px 0}#extra h1{font-size:52px}article h1{font-family:Georgia,serif;letter-spacing:-.025em}article h1+p{font-weight:600} @media(max-width:850px){#grid,#reader{grid-template-columns:1fr}#reader{gap:0}#side{position:static;padding:20px 0;max-height:none}header{height:auto;flex-wrap:wrap;padding:16px 0;gap:10px}header nav{margin:0;gap:3px}header nav a{padding:6px;font-size:14px}}
+</style>
+<aside id="extra" hidden></aside>
+<script>
+const side=document.querySelector('#side'),extra=document.querySelector('#extra'),reader=document.querySelector('#reader')
+function show(){
+let k=location.hash.slice(1),p=posts.find(x=>x[0]===k),reading=!!p||k==='reviews'||k.startsWith('cat-'),other=['tech','contact'].includes(k)
+reader.hidden=!reading;home.hidden=arc.hidden=reading||other;extra.hidden=!other
+document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(reading?'reviews':k)))
+document.title='Hankyul’s Vision Notes'
+if(reading){
+p=p||posts.find(x=>'cat-'+x[0]===k)||posts[0]
+side.innerHTML='<b>PAPER REVIEWS</b>'+posts.map(x=>'<details '+(p===x?'open':'')+'><summary>'+x[1]+'</summary><a class="'+(p===x?'current':'')+'" href="#'+x[0]+'">'+x[6]+'</a></details>').join('')+['VLA','World Models'].map(t=>'<details><summary>'+t+'</summary><small>학습 예정</small></details>').join('')
+route(p[0])
+}else if(other){extra.innerHTML=k==='tech'?'<b>TECH INSIGHTS</b><h1>테크 인사이트</h1>'+document.querySelector('#plans').innerHTML:'<b>CONTACT</b><h1>Hankyul Jo</h1><p>Computer Vision · Deepfake Detection · Video Anomaly Detection</p><p><a href="mailto:ys081302@gmail.com">ys081302@gmail.com</a></p><p><a href="https://github.com/hnkyul">GitHub</a> · <a href="https://hnkyul.github.io/">개인 홈페이지</a></p>'}
+else{draw();document.querySelector('#grid').innerHTML=posts.map(([id,t,n,h,d,w],i)=>`<a href="#${id}"><svg viewBox="0 0 340 170" aria-hidden="true"><rect width="340" height="170" fill="${['#114d46','#173758','#522e39'][i]}"/><g fill="none" stroke="${['#95efca','#9ed9ff','#ffb98e'][i]}">${Array.from({length:38},(_,j)=>i===0?`<rect x="${98+j*1.9}" y="${13+j*1.9}" width="${144-j*3.8}" height="${144-j*3.8}" transform="rotate(${j*2} 170 85)"/>`:i===1?`<path d="M-5 ${75+j*2} C95 ${-160+j*7} 232 ${320-j*9} 345 ${34+j*2}"/>`:`<ellipse cx="${50+j*6.5}" cy="85" rx="23" ry="${15+52*Math.pow(Math.cos(j/6),2)}"/>`).join('')}</g></svg><div><b>${t}</b><h2>${n} · ${h}</h2><small>${w}</small></div></a>`).join('')}
+scrollTo(0,0)
+}
+onhashchange=show;show()
 </script>

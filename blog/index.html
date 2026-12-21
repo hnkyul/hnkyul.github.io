@@ -1087,7 +1087,10 @@ function logoPhysics(lg){
  // scrolling lifts every block by the distance scrolled; when the scroll stops they are let go
  let prevY=scrollY,lifted=0,base=null,idle=0
  const rnd=a=>(Math.random()*2-1)*a
- addEventListener('scroll',()=>{const y=scrollY,d=Math.abs(y-prevY);prevY=y;if(!d)return
+ // only scrolls the reader makes count: not the browser restoring the position on reload, not in-page jumps
+ let input=0;const mark=()=>{input=performance.now()}
+ for(const ev of ['wheel','touchmove','keydown','pointerdown'])addEventListener(ev,mark,{passive:true})
+ addEventListener('scroll',()=>{const y=scrollY,d=Math.abs(y-prevY);prevY=y;if(!d||performance.now()-input>800)return
   if(!B)B=build()
   if(state!=='lift'){cancelAnimationFrame(raf);raf=0;base=B.map(b=>[b.x,b.y,b.a]);lifted=0;state='lift'}
   lifted=Math.min(1,lifted+d/450)                 // at most 1em up (about one letter height and a half)

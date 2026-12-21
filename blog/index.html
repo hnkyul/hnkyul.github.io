@@ -453,4 +453,308 @@ grid.addEventListener('scroll',update,{passive:true});new ResizeObserver(update)
 body:has(#library):has(#extra:not([hidden])) footer{display:none}
 body:has(#reader:not([hidden])) header,body:has(#library):has(#extra:not([hidden])) header{background:#faf9f5}
 #reader:not([hidden]){padding-bottom:55vh}
-</style></html>
+</style><style id="v2">/* ===== Vision Notes v2 — one light design system (Claude, 2026-12-21) ===== */
+:root{
+ --bg:#f4f5f3;--surface:#ffffff;--ink:#101614;--ink2:#2c3532;--muted:#69736f;--line:#dde2df;
+ --brand:#0a7a6a;--brand-soft:#e3f0ec;--w:min(92vw,1280px);--r:22px;
+ --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+ --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+ --ease:cubic-bezier(.2,.7,.2,1)
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+body{font-family:var(--sans)!important;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+body *{font-family:inherit}
+code,pre,kbd{font-family:var(--mono)!important}
+::selection{background:#cfe9e2}
+
+/* ---------- header ---------- */
+body>header{position:sticky!important;top:0;z-index:50;width:100%!important;max-width:none!important;height:64px!important;margin:0!important;
+ padding:0 calc((100vw - var(--w))/2)!important;display:flex!important;align-items:center;justify-content:space-between;
+ background:rgba(244,245,243,.78)!important;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+ border-bottom:1px solid transparent!important;transition:border-color .3s}
+html.scrolled body>header{border-bottom-color:var(--line)!important}
+body>header>a{text-decoration:none!important;border:0!important}
+body>header strong{display:flex!important;align-items:center;gap:10px;font:650 17px/1 var(--sans)!important;letter-spacing:-.02em!important;color:var(--ink)!important}
+body>header strong svg{width:22px!important;height:22px!important}
+body>header strong em{font:400 12px/1 var(--mono);font-style:normal;color:var(--muted);letter-spacing:0;padding-left:10px;border-left:1px solid var(--line)}
+body>header nav{display:flex;gap:4px;align-items:center}
+body>header nav a{font:500 14px/1 var(--sans)!important;color:var(--ink2)!important;padding:9px 14px!important;border-radius:999px!important;
+ background:none!important;border:0!important;text-decoration:none!important;transition:background .25s,color .25s}
+body>header nav a:hover{background:rgba(16,22,20,.06)!important}
+body>header nav a.active{background:var(--ink)!important;color:#fff!important}
+#read-progress{background:var(--brand)!important;height:2px!important}
+
+/* ---------- shared type ---------- */
+.kicker,main>b,#extra>b{display:block;font:500 12px/1 var(--mono)!important;letter-spacing:.08em!important;color:var(--brand)!important;text-transform:uppercase}
+.lede{word-break:keep-all;font:600 clamp(30px,3.6vw,54px)/1.12 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:14px 0 0;max-width:22em;text-wrap:balance}
+.lede span{color:#9aa39f}
+#library h1.lede,#extra h1.lede{word-break:keep-all!important;word-break:keep-all;font:600 clamp(30px,3.6vw,54px)/1.12 var(--sans)!important;letter-spacing:-.035em!important;color:var(--ink)!important;margin:14px 0 clamp(36px,5vw,64px)!important;max-width:22em!important;text-align:left!important}
+
+/* ---------- home hero ---------- */
+body>main{width:var(--w)!important;max-width:none!important;padding:clamp(80px,13vh,150px) 0 clamp(70px,10vh,120px)!important}
+body>main h1{font:650 clamp(56px,8vw,124px)/.95 var(--sans)!important;letter-spacing:-.055em!important;color:var(--ink)!important;margin:22px 0 26px!important}
+body>main h1 i{font-style:normal!important;color:var(--brand)!important}
+body>main p{font:400 clamp(16px,1.3vw,19px)/1.75 var(--sans)!important;color:var(--muted)!important}
+
+/* ---------- home archive (tech banner + review rail) ---------- */
+#archive{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:0 0 90px!important}
+#archive>h2{font:650 clamp(26px,2.4vw,36px)/1.2 var(--sans)!important;letter-spacing:-.03em!important;color:var(--ink)!important;margin:70px 0 22px!important}
+#featured{background:var(--surface)!important;color:var(--ink)!important;border-radius:var(--r)!important;border:1px solid var(--line)!important;box-shadow:0 1px 0 rgba(0,0,0,.02)!important;overflow:hidden}
+#featured *{color:inherit}
+#featured #tagline{font:500 12px/1 var(--mono)!important;letter-spacing:.06em!important;color:var(--brand)!important}
+#featured h2,#featured h2 a{font:650 clamp(24px,2.3vw,36px)/1.25 var(--sans)!important;letter-spacing:-.03em!important;color:var(--ink)!important;text-decoration:none!important}
+#feature-art{background:var(--bg)!important;border-radius:16px!important;overflow:hidden}
+#feature-art img{border-radius:0!important}
+#insight-tools button,.rail-tools button{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:999px!important;box-shadow:none!important}
+#insight-tools span,.rail-tools span{font:500 12px/1 var(--mono)!important;color:var(--muted)!important}
+#grid>a{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:none!important;transition:transform .5s var(--ease),border-color .3s!important}
+#grid>a:hover{transform:translateY(-4px);border-color:#c5ccc8!important}
+#grid>a b{font:500 12px/1.3 var(--mono)!important;color:var(--brand)!important;letter-spacing:.02em}
+#grid .card-topic{font:500 11px/1.3 var(--sans)!important;background:var(--brand-soft)!important;color:#245b52!important;border-radius:999px!important}
+#grid h2{font:650 19px/1.4 var(--sans)!important;letter-spacing:-.025em!important;color:var(--ink)!important}
+#grid small{font:400 12px/1.4 var(--mono)!important;color:var(--muted)!important}
+
+/* ---------- footer ---------- */
+body>footer{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:28px 0 40px!important;border-top:1px solid var(--line)!important;
+ font:400 12px/1 var(--mono)!important;color:var(--muted)!important;display:flex!important;justify-content:space-between}
+body>footer a{color:var(--muted)!important}
+
+/* ---------- paper review library ---------- */
+html[data-view=reviews] #extra{width:var(--w)!important;max-width:none!important;padding:0!important;margin:0 auto!important}
+#library{padding:clamp(56px,8vw,110px) 0 110px!important}
+#library h1:not(.lede){display:none!important}
+#library .lede{margin-bottom:clamp(40px,5vw,70px)}
+#library .filters{position:sticky;top:76px;z-index:20;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:4px!important;width:max-content;max-width:100%;
+ margin:0 0 48px!important;padding:5px!important;border:1px solid var(--line)!important;border-radius:999px;background:rgba(255,255,255,.86);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
+#library .filters::-webkit-scrollbar{display:none}
+#library .filters{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);padding-right:40px!important}
+#library .filters button{white-space:nowrap;font:500 13.5px/1 var(--sans)!important;color:var(--ink2)!important;padding:9px 14px!important;border-radius:999px!important;text-decoration:none!important;transition:background .25s,color .25s}
+#library .filters button:hover{background:rgba(16,22,20,.06)!important}
+#library .filters button[aria-pressed=true]{background:var(--ink)!important;color:#fff!important}
+#library .shelf{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:44px 20px!important}
+#library .shelf a{display:flex!important;flex-direction:column;color:var(--muted)!important;font:400 14px/1.55 var(--sans)!important;letter-spacing:-.01em!important}
+#library .shelf img{order:-1;margin:0 0 14px!important;border-radius:16px!important;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+#library .shelf a:hover img{transform:translateY(-4px) scale(1.015);box-shadow:0 18px 40px -22px rgba(16,40,34,.45)}
+#library .shelf a:hover{color:var(--muted)!important}
+#library .shelf small{font:500 11.5px/1 var(--mono)!important;color:var(--brand)!important;letter-spacing:.02em;margin-bottom:8px}
+#library .shelf strong{font:650 18px/1.3 var(--sans)!important;color:var(--ink)!important;letter-spacing:-.025em;margin-bottom:6px!important}
+
+/* ---------- paper review reader ---------- */
+html[data-view=review] #reader{width:var(--w)!important;max-width:none!important;grid-template-columns:220px minmax(0,1fr) 220px!important;gap:clamp(32px,4vw,72px)!important;padding-top:56px!important}
+#reader article{max-width:760px;justify-self:center;width:100%}
+#reader article>a:first-child{display:inline-block;font:500 12px/1 var(--mono)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)!important;text-decoration:none!important;border:0!important}
+#reader article h1{font:650 clamp(36px,4vw,60px)/1.08 var(--sans)!important;letter-spacing:-.045em!important;color:var(--ink)!important;margin:18px 0 22px!important}
+#reader article p.intro,#reader article>p:first-of-type{font:500 clamp(19px,1.6vw,24px)/1.55 var(--sans)!important;color:var(--ink2)!important;letter-spacing:-.02em!important}
+#reader article p,#reader article li{font:400 17px/1.85 var(--sans)!important;color:#323b38!important;letter-spacing:-.012em!important}
+#reader article h2{font:650 clamp(22px,1.8vw,28px)/1.3 var(--sans)!important;letter-spacing:-.03em!important;color:var(--ink)!important;margin:2.4em 0 .7em!important}
+#reader article h3{font:650 19px/1.4 var(--sans)!important;color:var(--ink)!important}
+#reader article img,#reader article figure img{border-radius:16px}
+#reader article a{color:var(--brand)!important}
+#reader .steps{font:500 15px/1.5 var(--mono)!important;color:var(--ink2);background:var(--surface);border:1px solid var(--line)!important;border-radius:16px;padding:20px 22px!important;margin:24px 0}
+#reader #side .facts>div{font:500 11.5px/1.5 var(--mono)!important;color:var(--muted)!important;letter-spacing:.02em;border-top:1px solid var(--line)!important;grid-template-columns:1fr!important;gap:4px!important}
+#reader #side .facts span,#reader #side .facts a{font:400 13.5px/1.5 var(--sans)!important;color:var(--ink2)!important;letter-spacing:-.01em}
+#reader #side summary,#chapters summary{font:500 12px/1 var(--mono)!important;letter-spacing:.04em;color:var(--ink2);border-color:var(--line)!important}
+#reader #side .browse a{display:block;font:400 13px/1.45 var(--sans);color:var(--muted)!important;padding:4px 0;text-decoration:none}
+#reader #side .browse a.current{color:var(--ink)!important;font-weight:600}
+#chapters button{border-top:0!important;border-left:2px solid var(--line)!important;padding:8px 0 8px 14px!important;font:400 13.5px/1.45 var(--sans)!important;color:var(--muted)!important;transition:color .25s,border-color .25s}
+#chapters button span{font:500 11px/1.9 var(--mono)!important;color:#a4aca8}
+#chapters button.here{color:var(--ink)!important;border-left-color:var(--brand)!important}
+#chapters button.here span{color:var(--brand)}
+@media(max-width:1100px){html[data-view=review] #reader{grid-template-columns:1fr!important;width:min(90vw,780px)!important}#reader #chapters{background:var(--bg)!important}#library .shelf{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:680px){body>header{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;padding:0 4vw!important}body>header nav{gap:0}body>header strong{font-size:15px!important}#library .shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 12px!important}#library .filters{top:70px}body>header strong em{display:none}body>header nav a{padding:8px 10px!important;font-size:13px!important}}
+
+/* ---------- tech insight list (Genie-like stage, light) ---------- */
+html[data-view=tech] #extra,html[data-view=techpost] #extra{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important}
+.tx{padding:clamp(56px,8vw,110px) 0 120px}
+.tx .lede{margin-bottom:clamp(36px,5vw,64px)}
+.tx-pills{position:relative;z-index:2;display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;margin:0 auto 28px;padding:5px;border:1px solid var(--line);border-radius:999px;
+ background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
+.tx-pills::-webkit-scrollbar{display:none}
+.tx-pills button{all:unset;cursor:pointer;white-space:nowrap;font:500 13.5px/1 var(--sans);color:var(--ink2);padding:9px 15px;border-radius:999px;transition:background .25s,color .25s}
+.tx-pills button:hover{background:rgba(16,22,20,.06)}
+.tx-pills button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tx-stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.tx-thumbs{display:flex;flex-direction:column;gap:12px;position:sticky;top:150px}
+.tx-thumbs button{all:unset;cursor:pointer;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line);opacity:.55;transition:opacity .3s,transform .4s var(--ease),outline-color .3s;outline:2px solid transparent;outline-offset:2px}
+.tx-thumbs button:hover{opacity:.9}
+.tx-thumbs button[aria-current=true]{opacity:1;outline-color:var(--ink)}
+.tx-thumbs .art,.tx-media .art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#fff}
+.tx-thumbs img,.tx-media img{width:100%;height:100%;object-fit:cover;display:block}
+.tx-thumbs svg,.tx-media svg{width:100%;height:100%}
+.tx-main{min-width:0}
+.tx-media{position:relative;aspect-ratio:16/8.6;border-radius:var(--r);overflow:hidden;background:var(--surface);border:1px solid var(--line);transform-origin:50% 0}
+.tx-media .art{animation:txIn .7s var(--ease)}
+.tx-media img{object-fit:contain;background:#fff;padding:2.5%}
+@keyframes txIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.tx-play{position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer}
+.tx-play svg{width:12px;height:12px}
+.tx-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);width:0}
+.tx-cap{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:22px 4px 0}
+.tx-cap b{display:block;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--brand);text-transform:uppercase;margin-bottom:12px}
+.tx-cap h2{margin:0;font:650 clamp(22px,2.2vw,34px)/1.25 var(--sans);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.tx-cap a{flex:none;font:500 14px/1 var(--sans);color:#fff!important;background:var(--ink);padding:13px 20px;border-radius:999px;text-decoration:none!important;transition:transform .3s var(--ease)}
+.tx-cap a:hover{transform:translateX(3px)}
+.tx-index{margin-top:clamp(70px,9vw,130px);border-top:1px solid var(--line)}
+.tx-index a{width:auto!important;max-width:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;display:grid!important;grid-template-columns:48px 230px minmax(0,1fr) 24px;gap:20px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none!important;color:var(--ink)!important;transition:padding .35s var(--ease),background .3s}
+.tx-index a:hover{padding-left:14px;background:rgba(255,255,255,.6)!important}
+.tx-index{display:block!important}
+.tx-index span{font:500 12px/1 var(--mono);color:var(--muted)}
+.tx-index em{font:500 12px/1.3 var(--mono);font-style:normal;color:var(--brand);letter-spacing:.02em}
+.tx-index strong{font:600 clamp(18px,1.6vw,23px)/1.35 var(--sans);letter-spacing:-.025em}
+.tx-index i{font-style:normal;color:var(--muted);transition:transform .3s}
+.tx-index a:hover i{transform:translateX(4px);color:var(--ink)}
+@media(max-width:820px){.tx-stage{grid-template-columns:1fr}.tx-thumbs{position:static;flex-direction:row;overflow-x:auto;order:2}.tx-thumbs button{flex:0 0 110px}.tx-cap{flex-direction:column;align-items:start}.tx-index a{grid-template-columns:36px minmax(0,1fr);gap:6px 12px}.tx-index em{grid-column:2}.tx-index strong{grid-column:2}.tx-index i{display:none}}
+
+/* ---------- tech insight post ---------- */
+html[data-view=techpost] .tech-layout{display:block!important;padding:0!important}
+html[data-view=techpost] .tech-layout>.toc{display:none!important}
+html[data-view=techpost] .tech-layout>article,html[data-view=techpost] #extra>article{max-width:820px!important;margin:0 auto!important;padding:clamp(40px,6vw,80px) 0 40vh!important;background:none!important;box-shadow:none!important;border:0!important}
+.tx-pillnav{position:sticky;top:76px;z-index:20;display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;margin:28px auto 0;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);scrollbar-width:none}
+.tx-pillnav::-webkit-scrollbar{display:none}
+.tx-pillnav a{white-space:nowrap;font:500 13.5px/1 var(--sans)!important;color:var(--ink2)!important;padding:9px 15px!important;border-radius:999px;text-decoration:none!important;border:0!important;transition:background .25s,color .25s}
+.tx-pillnav a:hover{background:rgba(16,22,20,.06)}
+.tx-pillnav a.on{background:var(--ink)!important;color:#fff!important}
+html[data-view=techpost] #extra article>a:first-child{font:500 12px/1 var(--mono)!important;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)!important;text-decoration:none!important;border:0!important}
+html[data-view=techpost] #extra article>b{display:block;font:500 12px/1 var(--mono)!important;color:var(--muted)!important;letter-spacing:.04em;margin-bottom:8px}
+html[data-view=techpost] #extra article h1{font:650 clamp(34px,4.2vw,62px)/1.1 var(--sans)!important;letter-spacing:-.045em!important;color:var(--ink)!important;margin:18px 0 20px!important;text-wrap:balance}
+html[data-view=techpost] #extra article>nav{display:none!important}
+html[data-view=techpost] #extra article h2{font:650 clamp(23px,2vw,30px)/1.3 var(--sans)!important;letter-spacing:-.03em!important;color:var(--ink)!important;margin:2.6em 0 .7em!important;scroll-margin-top:150px}
+html[data-view=techpost] #extra article p,html[data-view=techpost] #extra article li{font:400 17px/1.85 var(--sans)!important;color:#323b38!important;letter-spacing:-.012em}
+html[data-view=techpost] #extra article blockquote{margin:22px 0!important;padding:22px 26px!important;border:0!important;border-radius:18px!important;background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--line);font:600 18px/1.65 var(--sans)!important;color:var(--ink)!important}
+html[data-view=techpost] #extra article figure{margin:36px 0!important;padding:0!important;background:none!important;border:0!important}
+html[data-view=techpost] #extra article figure img{border-radius:var(--r)!important;border:1px solid var(--line);background:#fff;width:100%}
+html[data-view=techpost] #extra article figcaption{font:400 13px/1.6 var(--sans)!important;color:var(--muted)!important;margin-top:12px}
+html[data-view=techpost] .insight-table{border-radius:18px!important;border:1px solid var(--line)!important;background:var(--surface)!important;overflow:auto;box-shadow:none!important}
+html[data-view=techpost] .insight-table th{background:var(--bg)!important;color:var(--ink)!important;font:600 14px/1.4 var(--sans)!important}
+html[data-view=techpost] .insight-table td{font:400 14.5px/1.5 var(--sans)!important;color:var(--ink2)!important;border-color:var(--line)!important}
+html[data-view=techpost] #extra article ul li::marker{color:var(--brand)}
+html[data-view=techpost] #extra article strong{color:var(--ink)!important}
+
+/* ---------- contact / generic page ---------- */
+html[data-view=page] #extra{width:var(--w)!important;max-width:none!important;margin:0 auto!important;padding:clamp(56px,8vw,110px) 0 120px!important}
+html[data-view=page] #extra h1{font:650 clamp(44px,6vw,90px)/1 var(--sans)!important;letter-spacing:-.05em!important;color:var(--ink)!important;margin:18px 0 24px!important}
+html[data-view=page] #extra p{font:400 18px/1.7 var(--sans)!important;color:var(--ink2)!important}
+html[data-view=page] #extra a{color:var(--brand)!important}
+
+/* ---------- motion: reveal + media grow ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.grow{transform:scale(var(--s,.94));border-radius:calc(var(--r) + (1 - var(--s,.94)) * 200px);transition:transform .1s linear}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.grow{transform:none}.tx-media .art{animation:none}}
+</style><script id="v2js">/* ===== Vision Notes v2 behaviour (Claude, 2026-12-21) ===== */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* fonts */
+for(const href of['https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css','https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap']){
+ const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.append(l)}
+
+/* logo: viewfinder mark + wordmark */
+const logo=$('body>header strong')
+if(logo)logo.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 8V2.5H8M16 2.5h5.5V8M21.5 16v5.5H16M8 21.5H2.5V16" stroke="#101614" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" fill="#0a7a6a"/></svg>Hankyul<em>vision notes</em>'
+
+/* footer always last */
+const foot=$('body>footer');if(foot){foot.innerHTML='<span>© 2026 Hankyul Jo</span><a href="#all">Back to top ↑</a>';document.body.append(foot);const rp=$('#read-progress');rp&&document.body.append(rp)}
+
+addEventListener('scroll',()=>document.documentElement.classList.toggle('scrolled',scrollY>8),{passive:true})
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+function reveal(list){if(reduce)return;list.forEach((el,i)=>{if(el.classList.contains('rv'))return;el.classList.add('rv');el.style.transitionDelay=Math.min(i%6,5)*60+'ms';io.observe(el)})}
+
+/* media that grows to full size as it scrolls into view (Genie-like) */
+let growers=[]
+function grow(){for(const el of growers){const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.75)));el.style.setProperty('--s',(.93+.07*p).toFixed(4))}}
+addEventListener('scroll',()=>!reduce&&requestAnimationFrame(grow),{passive:true})
+
+/* paper covers: "specimen" tiles — sampled-pixel grid, no copied motifs */
+const palettes={'World Models':['#0a7a6a','#d9efe8'],VAD:['#c2412d','#f8e3dc'],Deepfake:['#3a3fb0','#e3e4f8'],'AIGV Detection':['#7a3fb0','#efe4f8'],'Diffusion Models':['#b07a12','#f7ecd2'],'3D Vision':['#1d6fa5','#dcecf6'],'Pan-Sharpening':['#5b7a12','#e8f0d6'],'Text SR':['#a5326b','#f6dfea'],'Super-Resolution':['#0f6f8f','#d8eef5'],'Representation Learning':['#2d5a4f','#dfeae6'],'Anomaly Detection':['#9a4a12','#f6e6d8'],'AI Image Detection':['#4a4f63','#e4e6ec'],'OOD Detection':['#6b5a1d','#efe9d4'],'Object Detection':['#21667a','#dcebef'],'Natural Language Processing':['#5a3d8a','#e8e1f2']}
+const abbr=f=>({'World Models':'WM','Diffusion Models':'DM','3D Vision':'3D','Pan-Sharpening':'PAN','Text SR':'TSR','Super-Resolution':'SR','Representation Learning':'REP','Anomaly Detection':'AD','AI Image Detection':'AID','AIGV Detection':'AIGV','OOD Detection':'OOD','Object Detection':'DET','Natural Language Processing':'NLP'}[f]||f)
+window.cover=function(i){
+ const p=(typeof posts!=='undefined'&&posts[i])||['', 'World Models'],field=p[1],[ink,paper]=palettes[field]||['#101614','#e9ecea']
+ let h=2166136261;for(const ch of (p[0]||String(i)))h=Math.imul(h^ch.charCodeAt(0),16777619)
+ const rnd=()=>((h=Math.imul(h^(h>>>15),2246822507)^Math.imul(h^(h>>>13),3266489909))>>>0)/4294967296
+ const cx=.2+rnd()*.6,cy=.2+rnd()*.6,cx2=.2+rnd()*.6,cy2=.2+rnd()*.6,fx=1+rnd()*3,fy=1+rnd()*3,ph=rnd()*6.28,ang=rnd()*3.14,mode=Math.floor(rnd()*6)
+ const N=[12,16,20][Math.floor(rnd()*3)],c=300/N;let cells=''
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const u=x/(N-1),v=y/(N-1),d=Math.hypot(u-cx,v-cy),d2=Math.hypot(u-cx2,v-cy2),t=u*Math.cos(ang)+v*Math.sin(ang)
+  const val=[Math.exp(-d*d*6),.5+.5*Math.sin(u*fx*3.2+ph)*Math.cos(v*fy*3.2-ph),Math.max(0,1-Math.abs(d-.3)*4.5),Math.max(Math.exp(-d*d*14),Math.exp(-d2*d2*14)),.5+.5*Math.sin(t*fx*7+ph),(t+.2*Math.sin(v*fy*6+ph))*.9][mode]
+  const s=Math.max(0,Math.min(1,val))*c*.9
+  if(s>1.2)cells+=`<rect x="${30+x*c+(c-s)/2}" y="${30+y*c+(c-s)/2}" width="${s.toFixed(1)}" height="${s.toFixed(1)}" rx="${(s*.18).toFixed(1)}"/>`}
+ const num=String(i+1).padStart(2,'0')
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><rect width="360" height="360" fill="${paper}"/><g fill="${ink}" opacity=".9">${cells}</g><g font-family="ui-monospace,Menlo,monospace" font-size="13" fill="${ink}"><text x="30" y="350" opacity=".75">No.${num}</text><text x="330" y="350" text-anchor="end" opacity=".75">${abbr(field)}</text></g><path d="M18 30V18H30M330 18H342V30M342 318V330" stroke="${ink}" stroke-width="1.5" fill="none" opacity=".5"/></svg>`)
+}
+
+/* view classification */
+function view(){
+ const reader=$('#reader'),extra=$('#extra'),k=location.hash.slice(1)||'all'
+ let v='home'
+ if(reader&&!reader.hidden)v='review'
+ else if(extra&&!extra.hidden){v=$('#library',extra)?'reviews':(k==='tech'||$('.tx',extra))?'tech':(typeof insights!=='undefined'&&insights.some(x=>x[0]===k))?'techpost':'page'}
+ document.documentElement.dataset.view=v;return v
+}
+
+/* tech insight list → stage */
+function techList(extra){
+ if($('.tx',extra)||typeof insights==='undefined')return
+ const cats=['All',...new Set(insights.map(x=>x[3].split(' · ')[0]))]
+ extra.innerHTML=`<div class="tx"><p class="kicker">Tech Insight</p><h1 class="lede">Tech Insight. <span>연구하다 생긴 질문을 그림과 실험으로 끝까지 풀어 봅니다.</span></h1>
+ <div class="tx-pills" role="tablist">${cats.map((c,i)=>`<button aria-pressed="${!i}">${c}</button>`).join('')}</div>
+ <div class="tx-stage"><div class="tx-thumbs"></div><div class="tx-main"><div class="tx-media grow"><div class="art"></div><button class="tx-play" aria-label="Pause"></button><i class="tx-bar"></i></div><div class="tx-cap"></div></div></div>
+ <nav class="tx-index">${insights.map(([id,h,date,t],i)=>`<a href="#${id}"><span>${String(i+1).padStart(2,'0')}</span><em>${t} · ${date}</em><strong>${h}</strong><i>→</i></a>`).join('')}</nav></div>`
+ let list=insights.slice(),cur=0,playing=!reduce,t0=performance.now(),raf
+ const thumbs=$('.tx-thumbs',extra),cap=$('.tx-cap',extra),bar=$('.tx-bar',extra),play=$('.tx-play',extra)
+ const icon=()=>play.innerHTML=playing?'<svg viewBox="0 0 12 12"><rect x="2" y="1" width="2.6" height="10" rx="1"/><rect x="7.4" y="1" width="2.6" height="10" rx="1"/></svg>':'<svg viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg>'
+ function fill(){thumbs.innerHTML=list.map(([id,h])=>`<button aria-label="${h.replace(/"/g,'&quot;')}"><div class="art">${bannerArt(id)}</div></button>`).join('');$$('button',thumbs).forEach((b,j)=>b.onclick=()=>select(j));select(0)}
+ function loop(now){if(!document.body.contains(bar))return;const d=8000;if(playing){const p=(now-t0)/d;bar.style.width=Math.min(100,p*100)+'%';if(p>=1)select(cur+1)}raf=requestAnimationFrame(loop)}
+ play.onclick=()=>{playing=!playing;t0=performance.now()-(parseFloat(bar.style.width)||0)*80;icon()}
+ $$('.tx-pills button',extra).forEach(b=>b.onclick=()=>{$$('.tx-pills button',extra).forEach(x=>x.setAttribute('aria-pressed',x===b));list=b.textContent==='All'?insights.slice():insights.filter(x=>x[3].startsWith(b.textContent));fill()})
+ function select(i){const m=$('.tx-media .art',extra);cur=(i+list.length)%list.length;const [id,h,date,t]=list[cur];m.outerHTML=`<div class="art">${bannerArt(id)}</div>`;cap.innerHTML=`<div><b>${t} · ${date}</b><h2>${h}</h2></div><a href="#${id}">읽어 보기 →</a>`;$$('button',thumbs).forEach((b,j)=>b.setAttribute('aria-current',j===cur));t0=performance.now()}
+ icon();fill();raf=requestAnimationFrame(loop)
+ growers=[$('.tx-media',extra)];grow()
+ reveal($$('.tx-index a',extra))
+}
+
+/* tech post → floating pill section nav */
+function techPost(extra){
+ if($('.tx-pillnav',extra))return
+ const art=$('article',extra);if(!art)return
+ const hs=$$('h2',art);if(!hs.length)return
+ const nav=document.createElement('nav');nav.className='tx-pillnav'
+ nav.innerHTML=hs.map((h,i)=>`<a href="#${location.hash.slice(1)}" data-i="${i}">${h.textContent}</a>`).join('')
+ extra.prepend(nav)
+ $$('a',nav).forEach(a=>a.onclick=e=>{e.preventDefault();hs[+a.dataset.i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})})
+ const spy=()=>{if(!document.body.contains(nav))return removeEventListener('scroll',spy);let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.35)k=i});$$('a',nav).forEach((a,i)=>{const on=i===k;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})}})}
+ addEventListener('scroll',spy,{passive:true});spy()
+ growers=$$('figure img',art);grow()
+ reveal($$('figure,.insight-table,blockquote',art))
+}
+
+/* paper library → lede title */
+function library(extra){
+ const lib=$('#library',extra);if(!lib||$('.lede',lib))return
+ lib.insertAdjacentHTML('afterbegin','<p class="kicker">Paper Review</p><h1 class="lede">Paper Review. <span>비전 모델이 세계를 보고, 만들고, 추론하는 방식을 논문 단위로 읽어 갑니다.</span></h1>')
+ const shelf=$('.shelf',lib)
+ if($('img',shelf)?.src.includes(';base64,'))$('.filters [aria-pressed=true]',lib)?.click()
+ const mark=()=>reveal($$('.shelf>a',lib))
+ new MutationObserver(mark).observe(shelf,{childList:true});mark()
+}
+
+function enhance(){
+ const v=view(),extra=$('#extra')
+ growers=[]
+ if(v==='tech')techList(extra)
+ else if(v==='techpost')techPost(extra)
+ else if(v==='reviews')library(extra)
+ else if(v==='home'){growers=[$('#featured')].filter(Boolean);reveal($$('#archive>h2,#featured'));grow()}
+ view()
+}
+let q;const later=()=>{clearTimeout(q);q=setTimeout(enhance,0)}
+addEventListener('hashchange',later)
+const mo=new MutationObserver(later)
+for(const s of['#extra','#reader','body>main','#archive'])$(s)&&mo.observe($(s),{attributes:true,attributeFilter:['hidden'],childList:s==='#extra'})
+enhance()
+})();
+</script></html>

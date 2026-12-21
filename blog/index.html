@@ -995,7 +995,7 @@ const plain=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
 /* ---------- header mark: a lens in a frame ---------- */
 const setLogo=()=>{const hd=$('body>header');if(!hd||hd.dataset.v7)return;hd.dataset.v7=1
  const links=$$('a',$('nav',hd)),home=$('a',hd)
- home.innerHTML='<span class="v7-logo" aria-label="Hankyul Jo">HANKYUL&nbsp;J<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="10" cy="10" r="2.6" fill="#0f6b5c"/></svg></span>'
+ home.innerHTML='<span class="v7-logo" aria-label="Hankyul Jo">HANKYUL</span>'
  const L=document.createElement('nav'),Rt=document.createElement('nav');L.className='v7-l';Rt.className='v7-r'
  links.forEach(a=>(/contact/.test(a.hash)?Rt:L).append(a))
  Rt.insertAdjacentHTML('beforeend','<a href="https://github.com/hnkyul" target="_blank" rel="noopener">GitHub ↗</a>')
@@ -1052,6 +1052,146 @@ const palette={'World Models':'#0a7a6a',VAD:'#c2412d',Deepfake:'#3a3fb0','AIGV D
 const col=f=>palette[f]||'#121715'
 const year=p=>(String(p[5]).match(/20\d\d/)||[''])[0]
 const venue=p=>String(p[5]).split('·').slice(1).join('·').trim()||String(p[5])
+/* ---------- review covers: one drawing per paper, from what the review is about ---------- */
+const coverPal=[
+ {g:'#f1eadb',f:['#2e2c7e','#0d6f68','#e8624f','#f2a93b']},
+ {g:'#2e2c7e',f:['#f1eadb','#7fd0c3','#f2a93b','#e8624f']},
+ {g:'#0d6f68',f:['#f1eadb','#9fe0d2','#f2a93b','#e8624f']},
+ {g:'#f2a93b',f:['#2e2c7e','#1d1c2b','#e8624f','#f1eadb']},
+ {g:'#e8624f',f:['#f1eadb','#2e2c7e','#f2a93b','#1d1c2b']},
+ {g:'#cfdcd2',f:['#0d6f68','#2e2c7e','#e8624f','#f2a93b']}]
+function coverKit(id){
+ const rnd=seedOf('cover:'+id),R=(a,b)=>a+(b-a)*rnd(),I=n=>Math.floor(rnd()*n)
+ const P=coverPal[I(coverPal.length)],u='c'+id.replace(/[^\w]/g,''),f1=v=>(+v).toFixed(1)
+ const h={rnd,R,I,u,g:P.g,m:P.f[0],m2:P.f[1],a:P.f[2],a2:P.f[3],defs:''}
+ const op=o=>o!=null&&o<1?` opacity="${o}"`:''
+ const sk=(s,w,d)=>` fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${d?` stroke-dasharray="${d}"`:''}`
+ Object.assign(h,{
+  C:(x,y,r,f,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${f}"${op(o)}/>`,
+  O:(x,y,r,s,w=1.8,d,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"${sk(s,w,d)}${op(o)}/>`,
+  E:(x,y,rx,ry,f,o,rot=0)=>`<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="${f}"${op(o)} transform="rotate(${rot} ${f1(x)} ${f1(y)})"/>`,
+  Rc:(x,y,w,ht,f,o,rx=3)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(ht)}" rx="${rx}" fill="${f}"${op(o)}/>`,
+  Rs:(x,y,w,ht,s,sw=1.8,d,rx=3,o)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(ht)}" rx="${rx}"${sk(s,sw,d)}${op(o)}/>`,
+  L:(x1,y1,x2,y2,s,w=1.8,d,o)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}"${sk(s,w,d)}${op(o)}/>`,
+  Pt:(d,s,w=1.8,dash,o)=>`<path d="${d}"${sk(s,w,dash)}${op(o)}/>`,
+  Pf:(d,f,o)=>`<path d="${d}" fill="${f}"${op(o)}/>`,
+  T:(x,y,t,sz,f,wt=700,anc='middle',extra='')=>`<text x="${f1(x)}" y="${f1(y)}" font-family="Hanken Grotesk,Helvetica,Arial,sans-serif" font-size="${sz}" font-weight="${wt}" fill="${f}" text-anchor="${anc}"${extra}>${t}</text>`,
+  Ar:(x1,y1,x2,y2,s,w=2,d)=>{const an=Math.atan2(y2-y1,x2-x1),k=8;return h.L(x1,y1,x2,y2,s,w,d)+h.Pt(`M${f1(x2-k*Math.cos(an-.45))} ${f1(y2-k*Math.sin(an-.45))} L${f1(x2)} ${f1(y2)} L${f1(x2-k*Math.cos(an+.45))} ${f1(y2-k*Math.sin(an+.45))}`,s,w)},
+  curve:pts=>{let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2
+   d+=` C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`}return d},
+  dots:(x,y,w,ht,n,c,r0=1,r1=3,o0=.4)=>{let s='';for(let i=0;i<n;i++)s+=h.C(x+rnd()*w,y+rnd()*ht,R(r0,r1),c,+R(o0,1).toFixed(2));return s},
+  grid:(x0,y0,cols,rows,st,r,c,o,pick)=>{let s='';for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=pick&&pick(i,j);s+=k?k:h.C(x0+i*st,y0+j*st,r,c,o)}return s},
+  blur:sd=>{const fid=`${u}b${String(sd).replace('.','_')}`;if(!h.defs.includes(fid))h.defs+=`<filter id="${fid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${sd}"/></filter>`;return `filter="url(#${fid})"`},
+  clip:(name,inner)=>{h.defs+=`<clipPath id="${u}${name}">${inner}</clipPath>`;return `clip-path="url(#${u}${name})"`},
+  face:(cx,cy,r,f,o)=>h.E(cx,cy,r*.78,r,f,o)+h.E(cx-r*.3,cy-r*.15,r*.13,r*.08,h.g)+h.E(cx+r*.3,cy-r*.15,r*.13,r*.08,h.g)+h.Pt(`M${f1(cx)} ${f1(cy-r*.05)} L${f1(cx-r*.06)} ${f1(cy+r*.25)} L${f1(cx+r*.05)} ${f1(cy+r*.27)}`,h.g,2.2)+h.Pt(`M${f1(cx-r*.25)} ${f1(cy+r*.5)} Q${f1(cx)} ${f1(cy+r*.62)} ${f1(cx+r*.25)} ${f1(cy+r*.5)}`,h.g,2.6),
+  grip:(x,y,s,c,open=1)=>h.Rc(x-6*s,y-60*s,12*s,40*s,c,1,2)+h.Rc(x-22*s,y-22*s,44*s,9*s,c,1,2)+h.Rc(x-22*s-open*4*s,y-14*s,8*s,30*s,c,1,2)+h.Rc(x+14*s+open*4*s,y-14*s,8*s,30*s,c,1,2),
+  hand:(x,y,s,c)=>h.Pf(`M${x-20*s} ${y+30*s} L${x-22*s} ${y-6*s} Q${x-20*s} ${y-14*s} ${x-14*s} ${y-8*s} L${x-12*s} ${y-34*s} Q${x-8*s} ${y-42*s} ${x-3*s} ${y-34*s} L${x-1*s} ${y-40*s} Q${x+4*s} ${y-47*s} ${x+8*s} ${y-39*s} L${x+10*s} ${y-34*s} Q${x+15*s} ${y-40*s} ${x+19*s} ${y-31*s} L${x+20*s} ${y-20*s} Q${x+26*s} ${y-22*s} ${x+27*s} ${y-12*s} L${x+22*s} ${y+30*s}Z`,c),
+  cup:(x,y,s,c,o)=>h.Pf(`M${x-16*s} ${y-20*s} L${x+16*s} ${y-20*s} L${x+12*s} ${y+20*s} L${x-12*s} ${y+20*s}Z`,c,o)+h.Pt(`M${x+15*s} ${y-12*s} Q${x+28*s} ${y-8*s} ${x+14*s} ${y+6*s}`,c,3*s,'',o),
+  bottle:(x,y,s,c,rot=0,o,dash)=>{const d=`M${x-6*s} ${y-34*s} L${x+6*s} ${y-34*s} L${x+6*s} ${y-20*s} L${x+14*s} ${y-8*s} L${x+14*s} ${y+30*s} L${x-14*s} ${y+30*s} L${x-14*s} ${y-8*s} L${x-6*s} ${y-20*s}Z`;return `<g transform="rotate(${rot} ${x} ${y+30*s})"${op(o)}>${dash?h.Pt(d,c,1.8,dash):h.Pf(d,c)}</g>`},
+  cam:(x,y,ang,s,c)=>{const a=ang*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),p=(u2,v)=>`${f1(x+u2*ca-v*sa)} ${f1(y+u2*sa+v*ca)}`;return h.Pf(`M${p(0,0)} L${p(34*s,-16*s)} L${p(34*s,16*s)}Z`,c,.9)+h.Rc(x-9*s,y-8*s,14*s,16*s,c,1,2)},
+  person:(x,y,s,c,lean=0)=>h.C(x+lean*4,y-34*s,7*s,c)+h.Pt(`M${x+lean*4} ${y-26*s} L${x} ${y} M${x} ${y} L${x-8*s} ${y+20*s} M${x} ${y} L${x+8*s} ${y+20*s} M${x+lean*2} ${y-18*s} L${x-12*s+lean*10} ${y-6*s} M${x+lean*2} ${y-18*s} L${x+12*s+lean*12} ${y-10*s}`,c,3*s),
+  noise:(x,y,w,ht,st,c,o=1)=>{let s='';for(let yy=y;yy<y+ht;yy+=st)for(let xx=x;xx<x+w;xx+=st)if(rnd()<.55)s+=h.Rc(xx,yy,st*R(.5,1),st*R(.5,1),c,+(o*R(.3,1)).toFixed(2),0);return s}
+ })
+ return h
+}
+const coverScenes={
+/* ---- Deepfake ---- */
+'fsfm':h=>{const{Rc,face,Ar,m,a}=h;return face(200,128,92,m)+Rc(132,96,136,34,a,1,4)+Ar(150,190,170,140,m,2)+Ar(255,70,236,98,m,2)+Ar(280,170,262,134,m,2)},
+'component-specific-prompt-tuning':h=>{const{face,Rs,Rc,L,m,a,a2}=h;return face(170,128,90,m)+Rs(115,92,48,26,a,2.4)+Rs(178,92,48,26,a,2.4)+Rs(152,118,38,34,a2,2.4)+Rs(132,168,76,26,a,2.4)+[[163,105,300,60],[190,135,300,125],[208,181,300,190]].map(([x1,y1,x2,y2],i)=>L(x1,y1,x2,y2,m,1.3,'3 4')+Rc(x2,y2-8,64-i*8,16,i==1?a2:a,1,8)).join('')},
+'forensics-adapter':h=>{const{face,O,L,C,m,a,a2}=h;return face(170,128,92,m)+O(170,128,112,m,1.6,'4 7')+L(222,96,226,150,a,1.6)+O(224,122,26,a,3)+L(243,141,300,195,a,6)+C(224,122,3,a2)},
+'model-reprogramming':h=>{const{face,Rs,Rc,noise,m,a,g}=h;let s=noise(44,40,140,170,9,a,.9);s+=Rc(70,64,88,122,g,1,6)+face(114,125,50,m)+Rs(240,70,110,110,m,3,'',10)+Rc(282,100,26,22,m,1,4)+h.Pt('M286 100 V92 Q295 82 304 92 V100',m,3)+h.Ar(190,125,234,125,a,2.4)+h.T(295,165,'frozen',13,m,600);return s},
+'latent-space-augmentation':h=>{const{C,O,dots,m,a,R}=h;const cs=[[110,90],[290,80],[200,190]];let s='';cs.forEach(([x,y])=>{s+=O(x,y,34,m,1.4,'3 5')+dots(x-22,y-22,44,44,18,m,2,3.6,.7)});for(let i=0;i<14;i++){const p=cs[i%3],q=cs[(i+1)%3],t=R(.2,.8);s+=C(p[0]+(q[0]-p[0])*t+R(-6,6),p[1]+(q[1]-p[1])*t+R(-6,6),3.4,a)}return s},
+'forgeperceiver':h=>{const{face,L,Rs,T,m,a,m2}=h;return face(170,130,88,m)+L(110,90,60,50,m2,1.3)+T(58,44,'smile',14,m2,600,'start')+L(232,110,300,70,m2,1.3)+T(304,66,'person',14,m2,600,'start')+Rs(186,150,22,18,a,2.6)+L(208,160,300,190,a,1.6)+Rs(296,176,60,30,a,2.6)},
+'diffusionff':h=>{const{face,Pf,Rc,Rs,m,a}=h;return face(160,128,92,m)+Pf('M120 142 Q160 120 196 150 Q190 190 150 186 Q118 176 120 142Z',a,.85)+Rs(270,60,22,130,m,2,'',11)+Rc(272,94,18,94,a,1,9)},
+/* ---- AIGV / AI image ---- */
+'restrav':h=>{const{C,curve,Pt,m,a}=h;const pts=[[50,170],[95,155],[140,141],[185,127],[230,113],[262,70],[310,100],[355,60]];let s=Pt(curve(pts.slice(0,5)),m,2.6)+Pt(curve(pts.slice(4)),a,2.6);pts.forEach((p,i)=>s+=C(p[0],p[1],i>4?7:6,i>4?a:m));s+=Pt('M248 104 A20 20 0 0 1 250 84',a,1.6);return s},
+'atss':h=>{const{Rc,Rs,m,a,R}=h;let s='';for(let i=0;i<5;i++)s+=Rs(40+i*30,50+i*12,90,64,m,1.8,'',4);const n=8,c=16,x0=220,y0=50;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const d=Math.abs(i-j),v=d==0?1:d%3==0?.95:R(.1,.35);s+=Rc(x0+i*c,y0+j*c,c-2,c-2,d%3==0?a:m,+v.toFixed(2),1)}return s},
+'dire':h=>{const{Rc,Rs,Ar,dots,T,m,a}=h;let s=Rc(40,50,80,64,m,1,5)+Rc(40,136,80,64,a,1,5)+Rs(160,96,70,60,m,2.2,'',30)+T(195,132,'DM',16,m,700);s+=Ar(124,82,156,112,m)+Ar(124,168,156,142,m)+Ar(234,112,268,82,m)+Ar(234,142,268,168,m);s+=Rs(272,50,90,64,m,1.8,'',5)+dots(276,54,82,56,70,m,1,3,.5)+Rs(272,136,90,64,a,1.8,'',5)+dots(276,140,82,56,10,a,1,2,.4);return s},
+'latte':h=>{const{C,curve,Pt,m,a}=h;const A=[[50,200],[110,150],[170,70],[240,110],[340,120]],B=[[50,200],[110,180],[170,190],[240,140],[340,128]];let s=Pt(curve(A),m,2.6)+Pt(curve(B),a,2.6);A.forEach(p=>s+=C(p[0],p[1],5,m));B.forEach(p=>s+=C(p[0],p[1],5,a));s+=h.O(340,124,14,m,1.4,'3 4');return s},
+/* ---- VAD ---- */
+'vera':h=>{const{Rs,Rc,person,T,Ar,m,a,m2}=h;let s=Rs(40,50,170,150,m,2,'',6)+person(100,140,1.4,m,1)+person(152,140,1.4,m,-1);[0,1,2,3].forEach(i=>{s+=Rc(250,62+i*36,i==1?110:90,14,i==1?a:m2,i==1?1:.6,7)+T(240,74+i*36,'?',18,i==1?a:m,700)});s+=Ar(248,104,214,118,a,2.4);return s},
+'steervad':h=>{const{Rc,L,C,person,m,a,m2}=h;let s='';for(let i=0;i<9;i++){const ht=20+((i*37)%60);s+=Rc(46+i*18,190-ht,10,ht,i==4?a:m,i==4?1:.6,2)}s+=L(40,120,210,120,m,1.4,'3 5')+C(127,120,7,a);s+=L(240,196,370,196,m,1.6)+L(240,186,370,186,m,1,'2 6')+person(270,178,1,m,1.5);s+=Rc(300,100,70,8,m2,1,1);[304,318,332,346,360].forEach(x=>s+=Rc(x,108,6,40,m2,1));s+=person(335,178,1,m,1.5);return s},
+'headhunt-vad':h=>{const{C,Rc,Ar,grid,m,a,m2}=h;const on=new Set(['1,1','3,2','4,0','2,3']);let s=grid(50,60,6,5,24,6,m,.35,(i,j)=>on.has(i+','+j)?C(50+i*24,60+j*24,8,a):'');s+=Ar(190,120,240,120,a,2.4);[0,1,2].forEach(i=>s+=Rc(254,90+i*22,i==2?60:100,12,m2,.7,6));return s},
+'holmes-vad':h=>{const{Rc,O,L,m,a}=h;let s='';for(let i=0;i<46;i++)s+=Rc(30+i*7.4,100,5,50,i>=27&&i<=30?a:m,i>=27&&i<=30?1:.3,1);s+=O(234,125,46,m,3)+L(267,158,310,200,m,8);return s},
+'corevad':h=>{const{Rc,Pf,L,m,a,g}=h;let s='';[20,24,18,22,26,21,80,23,19,25,22,20].forEach((y,i)=>s+=Rc(40+i*28,200-y,16,y,i==6?a:m,i==6?1:.55,2));s+=Pf('M232 70 h120 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-90 l-18 16 v-16 h-12 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10z',a,.9);s+=L(250,90,330,90,g,4)+L(250,108,310,108,g,4)+L(268,82,326,124,m,3);return s},
+/* ---- World Models ---- */
+'mva':h=>{const{grip,Rc,Rs,Ar,m,a}=h;return grip(110,150,1.3,m)+Rs(80,72,60,110,a,2.4,'5 5',6)+Rc(240,130,56,56,a,1,4)+Rs(232,122,72,72,m,2.4,'5 5',6)+Ar(150,90,236,118,m,2.4)+Ar(236,178,150,170,a,2.4)},
+'tracegen':h=>{const{hand,grip,Pt,curve,C,m,a}=h;const tr=[[150,160],[180,120],[215,100],[250,112],[285,140]];let s=hand(90,170,1.4,m)+grip(320,180,1.2,m)+Pt(curve(tr),a,3,'2 7');tr.forEach(p=>s+=C(p[0],p[1],4,a));return s},
+'mu0':h=>{const{grid,C,L,O,m,a}=h;let s=grid(40,40,20,10,16.5,1.8,m,.3)+L(130,210,290,70,m,7)+C(290,70,10,a)+O(290,70,22,a,2);for(let i=0;i<8;i++){const t=i/8*6.283;s+=C(290+15*Math.cos(t),70+15*Math.sin(t),3,a)}return s},
+'robotzero':h=>{const{hand,grip,Rc,C,Ar,m,a}=h;return Rc(92,150,64,46,m,.5,4)+hand(120,150,1.1,m)+C(102,150,5,a)+C(138,150,5,a)+Rc(250,150,64,46,m,.5,4)+grip(282,156,1.1,m)+C(258,150,5,a)+C(306,150,5,a)+Ar(170,110,230,110,a,2.4,'4 6')},
+'worldtour':h=>{const{Rc,C,clip,L,m,a,g,a2}=h;const city=c=>Rc(60,110,60,100,c,1,0)+Rc(130,80,50,130,c,1,0)+Rc(250,96,60,114,c,1,0)+Rc(320,70,40,140,c,1,0);let s=`<g ${clip('n','<rect x="0" y="0" width="200" height="250"/>')}>${Rc(0,0,200,250,m,1,0)}${city(g)}${C(70,40,2,g)}${C(150,56,2,g)}${C(110,30,2,g)}</g>`;s+=`<g ${clip('d','<rect x="200" y="0" width="200" height="250"/>')}>${city(m)}${C(320,40,18,a)}</g>`;return s+L(200,20,200,230,a,2)+L(186,210,214,210,a2,4)},
+'simpact':h=>{const{bottle,L,Ar,Pt,m,a}=h;return L(40,200,360,200,m,2)+bottle(150,166,1.1,m)+bottle(150,166,1.1,a,70,.7,'4 4')+bottle(250,166,1.1,a,0,1,'4 4')+Ar(80,170,126,170,m,3)+Ar(176,140,236,140,a,2.4,'4 6')+Pt('M188 196 L206 214 M206 196 L188 214',a,3)},
+'vjepa2':h=>{const{cup,C,Rs,L,m,a}=h;let s=cup(80,170,1.2,m)+cup(320,90,1.2,a,.9);for(let i=1;i<9;i++){const t=i/9;s+=C(80+240*t,170-80*t-Math.sin(t*3.14)*30,4,m)}[0,1,2].forEach(i=>{const x=130+i*60;s+=Rs(x,30,40,30,m,1.4,'3 4',3,.6)+L(x,30,x+40,60,m,1.2,'',.6)});return s},
+'lewm':h=>{const{C,L,O,m,a,R}=h;let s='';for(let i=0;i<16;i++){const t=i/16*6.283,r=R(80,100),x=200+r*Math.cos(t),y=125+r*.8*Math.sin(t);s+=L(x,y,200,125,m,1.2,'2 5',.7)+C(x,y,6,m)}return s+C(200,125,11,a)+O(200,125,22,a,2.2)},
+'dreamer4':h=>{const{O,C,Rs,Pt,m,a}=h;return Rs(260,70,100,110,m,2,'6 6',8)+h.T(310,130,'env',16,m,600)+O(150,125,80,m,2)+Pt('M150 70 A55 55 0 1 1 96 132',a,3)+Pt('M96 132 l-4 -12 M96 132 l12 -4',a,3)+C(150,125,9,m)+h.L(232,125,256,125,m,2.2,'2 6')},
+'worldtruth':h=>{const{L,Rc,cup,Pt,O,m,a}=h;return L(40,160,230,160,m,3)+Rc(40,160,190,50,m,.3,0)+cup(270,120,1.1,a)+Pt('M240 140 Q300 170 290 215',m,2,'4 5')+Pt('M300 78 l10 12 l22 -28',a,4)+O(316,76,24,a,2)},
+/* ---- Diffusion ---- */
+'ddpm':h=>{const{Rs,noise,C,Ar,m,a}=h;let s='';for(let i=0;i<4;i++){const x=34+i*90;s+=Rs(x,90,70,70,m,1.8,'',4);if(i<3)s+=noise(x+4,94,62,62,9-i*2,m,1-i*.28)+Ar(x+72,125,x+88,125,m,1.8);else s+=C(x+35,125,22,a)}return s},
+'ddim':h=>{const{C,Pt,m,a}=h;let s='';for(let i=0;i<=20;i++)s+=C(40+i*16,180,4,m,.7);for(let i=0;i<4;i++){const x=40+i*80;s+=Pt(`M${x} 172 Q${x+40} 60 ${x+80} 172`,a,2.6)}[40,120,200,280,360].forEach(x=>s+=C(x,180,7,a));return s},
+'alias-free-ldm':h=>{const{grid,C,Ar,m,a}=h;return grid(40,60,8,6,18,3,m,.5)+C(94,96,10,m)+grid(238,60,8,6,18,3,m,.5)+C(301,96,10,a)+Ar(150,200,170,200,a,2.4)+Ar(330,200,350,200,a,2.4)+h.T(205,206,'½ px',14,m,600)+Ar(186,100,224,100,m,2)},
+'propfly':h=>{const{Rs,C,Pf,m,a}=h;let s='';for(let i=0;i<5;i++){const x=26+i*72,cx=x+20+i*6,cy=150-i*10;s+=Rs(x,70,64,110,m,1.6,'',4)+C(cx,cy,14,m)+Pf(`M${cx-14} ${cy-8} l7 -16 l7 10 l7 -14 l7 20z`,a)}return s},
+'editverse':h=>{const{Rc,C,Ar,Rs,T,m,a,m2}=h;return Rc(40,50,70,60,m2,.5,4)+C(75,80,16,m)+Ar(116,80,146,80,m)+Rc(152,50,70,60,m2,.5,4)+C(187,80,16,a)+Rc(40,140,70,60,m2,.5,4)+Rc(62,156,26,28,m,1,2)+Ar(116,170,146,170,m)+Rs(152,140,70,60,a,2.4,'5 5',4)+T(187,180,'?',28,a)+Rc(262,140,26,28,a,1,2)+h.L(240,40,240,210,m,1.2,'2 6')},
+'flow-matching':h=>{const{C,dots,Ar,m,a}=h;let s=dots(50,90,60,70,40,m,2,3.5,.7);for(let i=0;i<40;i++){const t=i/40*6.283;s+=C(300+48*Math.cos(t),125+48*Math.sin(t),3,a)}for(let j=0;j<4;j++)for(let i=0;i<3;i++){const x=140+i*40,y=70+j*36;s+=Ar(x,y,x+24,y+(125-y)*.12,m,1.6)}return s},
+'score-sde':h=>{const{Pt,Ar,m,a,R}=h;let d1='M40 90',d2='M360 170';for(let x=40;x<=360;x+=8)d1+=` L${x} ${(90+R(-1,1)*(x-40)/12).toFixed(1)}`;for(let x=360;x>=40;x-=8)d2+=` L${x} ${(170+R(-1,1)*(x-40)/12).toFixed(1)}`;return Pt(d1,m,2)+Ar(330,60,370,60,m,2.4)+Pt(d2,a,2)+Ar(70,210,30,210,a,2.4)},
+'prompt-to-prompt':h=>{const{Rs,L,Pf,m,a}=h;const room=x=>Rs(x,50,150,150,m,1.8,'',4)+L(x,160,x+150,160,m,1.4)+Rs(x+90,70,40,50,m,1.4,'',2);return room(30)+room(220)+Pf('M70 160 q4 -26 20 -28 l4 -10 l6 10 l6 -10 l3 12 q12 6 10 26z',m)+Pf('M258 160 q2 -24 18 -28 q-6 -12 4 -14 l8 8 q14 -4 18 8 q8 2 6 26z',a)},
+'null-text-inversion':h=>{const{Rc,Rs,C,Pt,noise,m,a}=h;let s=Rc(30,90,70,70,m,1,4)+Rs(300,90,70,70,m,1.8,'',4)+noise(304,94,62,62,8,m,.8)+Pt('M100 110 C170 70 230 70 300 110',m,2.2)+Pt('M300 140 C240 190 170 180 100 150',a,2.2,'4 5');[140,180,220,260].forEach(x=>s+=C(x,176-((x-200)**2)/600,5,a));return s},
+'negative-prompt-inversion':h=>{const{Rc,Rs,noise,Pt,L,m,a}=h;return Rc(30,90,70,70,m,1,4)+Rs(300,90,70,70,m,1.8,'',4)+noise(304,94,62,62,8,m,.8)+Pt('M300 125 L100 125',a,3)+Pt('M140 110 c-10 -30 30 -30 20 0 M200 110 c-10 -30 30 -30 20 0 M260 110 c-10 -30 30 -30 20 0',m,1.6,'',.6)+L(150,62,270,92,m,2.6,'',.7)+L(150,92,270,62,m,2.6,'',.7)},
+'there-and-back-again':h=>{const{Rc,Rs,dots,C,m,a,m2}=h;return Rc(40,60,140,60,m2,.6,0)+Rc(40,120,140,70,m,1,0)+C(150,85,12,a)+Rs(220,60,140,130,m,1.8,'',0)+dots(224,64,132,52,30,m,2,2.6,.3)+dots(224,124,132,62,180,m,.8,3.4,.3)+h.Ar(186,125,214,125,a,2.2)},
+/* ---- 3D ---- */
+'vggt':h=>{const{cam,dots,m,a}=h;return dots(160,95,80,60,90,m,1.4,3,.5)+cam(60,70,25,1.2,a)+cam(330,70,155,1.2,a)+cam(200,215,-90,1.2,a)},
+'occupancy-networks':h=>{const{Pt,C,O,R,m,a}=h;const surf=x=>x<240?190-130*Math.sin((x-60)/180*Math.PI):190-60*Math.sin((x-240)/100*Math.PI);let s=Pt('M60 190 C80 60 200 40 240 90 C280 140 330 120 340 190',m,3);for(let i=0;i<40;i++){const x=R(64,336),y=R(40,220);s+=y>surf(x)?C(x,y,4,a):O(x,y,4,m,1.6)}return s},
+'difix3d':h=>{const{cam,Rs,Rc,C,Ar,m,a,g}=h;return Rs(150,70,120,100,m,2,'',4)+Rc(156,76,108,88,m,.5,2)+C(190,110,12,g)+C(230,140,9,g)+Rc(214,94,40,40,a,1,4)+cam(50,120,0,1.2,m)+cam(350,120,180,1.2,m)+Ar(240,180,300,210,a,2.4)+Ar(300,210,120,210,a,2.4,'4 5')},
+'longsplat':h=>{const{cam,Pt,m,a}=h;let s=Pt('M30 180 C120 170 220 160 370 150',m,2,'2 6')+Pt('M30 180 C120 160 220 120 370 60',a,2);for(let i=0;i<6;i++){const t=i/5;s+=cam(30+340*t,180-120*t*t,-20,.8,a)}return s},
+'compsplat':h=>{const{C,L,O,m,a}=h;let s=C(200,125,80,m);for(let i=0;i<=10;i++)s+=L(100+i*20,30,100+i*20,220,a,1.4,'',.75)+L(100,30+i*19,300,30+i*19,a,1.4,'',.75);return s+O(200,125,80,m,3)},
+/* ---- Pan-sharpening ---- */
+'u-know-diffpan':h=>{const{Rc,Ar,m,a,R}=h;let s='';for(let j=0;j<5;j++)for(let i=0;i<5;i++)s+=Rc(40+i*30,50+j*30,26,26,a,+R(.15,1).toFixed(2),2);s+=Ar(200,125,236,125,m,2.4);for(let j=0;j<5;j++)for(let i=0;i<5;i++)s+=Rc(246+i*24,65+j*24,20,20,m,1,2);return s},
+'pan-crafter':h=>{const{Pt,m,a,a2,m2}=h;return Pt('M60 200 L140 120 L220 150 L340 50',m,5)+Pt('M66 206 L146 128 L226 160 L346 58',a,3,'',.9)+Pt('M54 210 L134 134 L214 168 L334 66',a2,3,'',.9)+Pt('M72 214 L150 140 L232 172 L352 72',m2,3,'',.9)},
+/* ---- Text SR ---- */
+'tpgsr':h=>{const{T,Rc,blur,m,a,m2}=h;let s=`<g ${blur(4)}>${T(200,120,'SH0P',84,m)}</g>`;[0,1,2,3].forEach(i=>{const x=110+i*60,v=i==2?.55:.9;s+=Rc(x-20,200-60*v,16,60*v,a,1,2)+Rc(x+2,200-60*(1-v),16,60*(1-v),m2,1,2)});return s},
+'tcdm':h=>{const{T,Ar,blur,m,a}=h;return T(200,95,'OPEN',64,m)+`<g ${blur(5)}>${T(200,200,'OPEN',64,m)}</g>`+Ar(340,110,340,160,a,2.4)+Ar(60,160,60,110,a,2.4)},
+'dpmn':h=>{const{T,Rc,Pt,m,a,g}=h;return T(130,170,'R',130,m)+Rc(102,96,40,18,g,1,0)+Pt('M100 104 Q122 94 144 106',a,4)+T(290,170,'B',130,m,700,'middle',' opacity=".35"')+h.L(210,60,210,200,m,1.2,'2 6')},
+'c3-stisr':h=>{const{T,Rc,Ar,m,a,m2,a2}=h;return T(200,150,'C A T',70,m)+Rc(176,96,48,66,a,1,4)+Ar(110,60,178,100,m2,2)+Ar(300,60,224,100,m2,2)+Ar(200,222,200,170,a2,2.4)},
+'pixel-adapter':h=>{const{Pt,C,m,a}=h;return Pt('M80 200 C120 60 180 40 210 120',m,8)+Pt('M226 140 C250 200 300 210 330 60',m,8)+Pt('M210 120 L226 140',a,3,'2 4')+C(210,120,6,a)+C(226,140,6,a)},
+'pean':h=>{const{T,Ar,blur,m,a}=h;return `<g ${blur(6)}>${T(80,160,'g',110,m)}</g>`+Ar(120,125,150,125,m)+T(200,160,'g',110,'none',700,'middle',` stroke="${a}" stroke-width="2.4" stroke-dasharray="5 5"`)+Ar(250,125,280,125,m)+T(320,160,'g',110,m)},
+/* ---- Representation ---- */
+'scaling-sparse-autoencoders':h=>{const{C,Pt,m,a,m2}=h;let s=C(90,125,22,m);[50,90,130,170,210].forEach((y,i)=>s+=Pt(`M112 125 C160 ${125+(y-125)*.2} 200 ${y} 250 ${y}`,i==2?a:m,i==2?2.6:1.4,'',i==2?1:.6)+C(262,y,10,i==2?a:m2));return s},
+'sppnet':h=>{const{Rs,Rc,grid,Ar,C,m,a}=h;let s=Rs(30,40,110,60,m,2)+Rs(60,120,50,100,m,2)+Ar(150,130,180,130,m)+grid(196,60,4,4,14,4,m,1)+grid(196,140,2,2,24,6,m,1)+C(208,205,10,m)+Ar(270,130,296,130,m);for(let i=0;i<8;i++)s+=Rc(310,50+i*20,40,14,i<4?m:a,1,2);return s},
+'manifold-dimension':h=>{const{Rs,Pt,Ar,m,a}=h;let s=Rs(60,40,280,170,m,1.6,'4 6',4)+Pt('M80 180 C140 40 260 220 320 70',a,4);[[120,112,100,92],[200,140,218,160],[280,120,300,102]].forEach(([a1,b1,a2,b2])=>s+=Ar(a2,b2,a1,b1,m,1.8));return s},
+'proapo':h=>{const{Rc,T,Ar,m,a,m2,g}=h;let s=Rc(220,105,130,40,m,1,6)+T(285,131,'tabby cat',16,g,700);[0,1,2,3].forEach(i=>s+=Rc(40,50+i*40,i==2?150:120,22,i==2?a:m2,i==2?1:.55,11));return s+Ar(196,140,218,128,a,2.4)},
+/* ---- OOD ---- */
+'sparsity-as-a-key':h=>{const{Rc,Rs,m,a}=h;const on=[2,7,11];let s='';[90,250].forEach(x=>{for(let i=0;i<14;i++)s+=Rc(x,30+i*14,40,11,on.includes(i)?a:m,on.includes(i)?1:.25,2)});return s+Rs(40,95,34,34,m,2,'',4)+Rs(326,95,34,34,m,2,'',17)},
+'rtl':h=>{const{C,L,R,m,a}=h;let s='';for(let i=0;i<30;i++){const x=R(50,350),y=200-0.42*(x-50)+R(-18,18);s+=C(x,y,4.2,i%7==0?a:m,.85)}return s+L(40,206,360,72,a,2.6)},
+'pro':h=>{const{Pt,C,Ar,Rc,m,a}=h;return Pt('M60 220 C150 160 160 80 260 30',m,2.4)+C(180,130,8,m)+Ar(184,126,206,112,a,2.4)+C(212,108,8,a)+Rc(300,80,20,120,m,.25,3)+Rc(300,90,20,110,m,1,3)+Rc(334,170,20,30,a,1,3)},
+'invisible-gorilla':h=>{const{Rc,C,O,Pf,m,a,g}=h;return Rc(60,40,280,170,m,1,6)+C(140,120,40,g,.25)+O(140,120,56,a,2.6,'4 5')+Pf('M250 160 c0 -40 20 -60 40 -60 c20 0 30 20 30 60z',a)+C(285,90,14,a)},
+'ross':h=>{const{Pt,R,m,a}=h;let d1='M40 90',d2='M40 170';for(let x=40;x<=360;x+=6){d1+=` L${x} ${(90+R(-4,4)).toFixed(1)}`;d2+=` L${x} ${(170+R(-26,26)).toFixed(1)}`}return Pt(d1,m,2)+Pt(d2,a,2)+h.L(40,130,360,130,m,1,'2 6',.6)},
+/* ---- Super-resolution ---- */
+'liif':h=>{const{grid,C,L,m,a}=h;const x=80+48*2.37,y=45+48*1.62;return grid(80,45,6,5,48,6,m,.8)+C(x,y,6,a)+L(x-20,y,x+20,y,a,1.6)+L(x,y-20,x,y+20,a,1.6)},
+'hiif':h=>{const{Rs,C,m,a}=h;let s='';[160,96,52,26].forEach((w,i)=>s+=Rs(200-w/2+i*6,125-w*.375+i*4,w,w*.75,i==3?a:m,2-i*.3));return s+C(222,141,4,a)},
+'difffno':h=>{const{Pt,Rs,dots,m,a}=h;let s='';[0,1,2].forEach(k=>{let d=`M40 ${80+k*40}`;for(let x=40;x<=200;x+=4)d+=` L${x} ${(80+k*40+12*Math.sin((x-40)/(26-k*9))).toFixed(1)}`;s+=Pt(d,k==1?a:m,2.2)});return s+Rs(240,60,110,110,m,2,'',4)+dots(246,66,98,98,90,m,1,2.6,.5)},
+'latent-space-sr':h=>{const{Rs,C,L,m,a}=h;let s=Rs(30,50,160,150,m,1.8,'',4);[[70,90],[150,90],[70,160],[150,160]].forEach(([x,y])=>s+=C(x,y,24,m,.7));return s+L(40,60,180,190,a,3)+Rs(210,50,160,150,m,1.8,'',4)+C(290,125,58,a)},
+'omni-sr':h=>{const{Rs,Rc,grid,m,a}=h;return grid(40,40,16,9,21,3,m,.3,(i,j)=>(i%5==1&&j%4==1)?h.Pt(`M${40+i*21-6} ${40+j*21+6} L${40+i*21} ${40+j*21-6} L${40+i*21+6} ${40+j*21+6}Z`,m,1.8):'')+Rc(130,110,24,24,a,1,2)+Rs(60,40,260,170,a,2,'6 6',8)},
+'osediff':h=>{const{Rs,noise,L,Rc,Ar,blur,C,m,a}=h;return Rs(30,40,70,70,m,1.6,'',4)+noise(34,44,62,62,8,m,.6)+L(26,36,104,114,a,3)+`<g ${blur(5)}>${Rc(30,140,90,70,m,.8,4)}${C(75,175,18,a)}</g>`+Ar(132,175,240,175,a,3)+Rc(250,140,90,70,m,.8,4)+C(295,175,18,a)},
+'the-power-of-context':h=>{const{Rc,Pt,L,blur,Ar,m,a}=h;let s=`<g ${blur(4)}>${Rc(160,90,80,70,m,.8,4)}</g>`+Ar(150,125,110,125,m)+Ar(250,125,290,125,m)+Rc(20,60,80,130,m,.15,0);for(let y=60;y<190;y+=16){s+=L(20,y,100,y,m,2);for(let x=(y/16)%2?20:40;x<100;x+=40)s+=L(x,y,x,y+16,m,2)}s+=Rc(300,60,80,130,a,.25,0);for(let x=300;x<380;x+=8)s+=Pt(`M${x} 60 Q${x+4} 125 ${x} 190`,a,1.8);return s},
+/* ---- Anomaly ---- */
+'one-for-more':h=>{const{C,Rc,Rs,Pf,m,a,m2}=h;let s='';[[70,'c'],[160,'r'],[250,'p']].forEach(([x,k],i)=>{s+=k=='c'?C(x,110,26,m):k=='r'?Rc(x-24,86,48,48,m,1,6):Pf(`M${x} 84 L${x+28} 136 L${x-28} 136Z`,m);s+=Rs(x-30,170,60,30,i<2?m2:a,2,'',4)});return s+h.Ar(300,110,340,110,a,2.4)+h.T(355,118,'?',28,a)},
+'logicad':h=>{const{Rc,C,Rs,m,a}=h;let s=Rc(60,60,280,130,m,.25,8);[[110,'c'],[200,'r'],[290,'c']].forEach(([x,k],i)=>{s+=Rs(x-28,100,56,56,m,2,'4 4',k=='c'?28:6);s+=i==1?C(x,128,22,a):i==2?Rc(x-22,106,44,44,a,1,4):C(x,128,22,m)});return s},
+'logicqa':h=>{const{Rc,Pf,T,m,a,m2,g}=h;let s='';[0,1,2].forEach(i=>s+=Rc(36,40+i*60,70,48,m2,.6,4)+h.C(71,64+i*60,14,m));[0,1,2].forEach(i=>{s+=Pf(`M150 ${46+i*56} h190 a8 8 0 0 1 8 8 v24 a8 8 0 0 1 -8 8 h-182 l-14 10 v-10 a8 8 0 0 1 -2 -8 v-24 a8 8 0 0 1 8 -8z`,i==1?a:m,i==1?1:.8)+T(330,72+i*56,'?',18,g)});return s},
+'anomalyvfm':h=>{const{C,Pt,O,L,m,a}=h;return C(170,125,84,m)+Pt('M196 108 l16 8 l-6 4 l14 6',a,3)+O(205,116,26,a,2.2,'3 4')+L(224,134,300,200,a,5)},
+'invad':h=>{const{L,Rc,m,a}=h;let s='';for(let i=0;i<10;i++)s+=L(40+i*14,50,40+i*14,200,m,5);for(let i=0;i<10;i++){const x=232+i*14+(i>3&&i<7?4:0);s+=L(x,50,x,200,m,5)}return s+Rc(284,110,48,16,a,1,2)+h.T(198,132,'−',40,m)},
+'subspacead':h=>{const{Pf,dots,C,L,m,a}=h;return Pf('M60 170 L230 200 L340 120 L170 90Z',m,.25)+dots(110,120,180,60,40,m,2,3.2,.8)+L(260,50,260,150,a,1.4,'3 4')+C(260,50,9,a)},
+'diffusion-for-ad':h=>{const{Rs,noise,Ar,Rc,m,a,m2,a2}=h;let s=Rs(40,90,70,70,m,1.8,'',4)+noise(44,94,62,62,8,m,.7);[[70,a],[125,m2],[180,a2]].forEach(([y,c])=>s+=Ar(118,125,230,y,m,1.8)+Rc(240,y-12,110,24,c,1,12));return s},
+'efficientdet':h=>{const{Rc,Ar,m,a}=h;let s='';const ys=[200,160,120,80,40],ws=[150,120,90,64,40];ys.forEach((y,i)=>s+=Rc(110-ws[i]/2,y-10,ws[i],18,m,1,3)+Rc(300-ws[i]/2,y-10,ws[i],18,m,1,3));for(let i=0;i<4;i++)s+=Ar(160,ys[i],240,ys[i+1],a,1.8)+Ar(240,ys[i+1]+6,160,ys[i]+6,m,1.4);return s},
+/* ---- NLP ---- */
+'logiqa':h=>{const{Rc,T,Ar,m,a,m2,g}=h;let s='';[150,170,130,160,110].forEach((w,i)=>s+=Rc(36,44+i*22,w,10,m,.7,5));['A','B','C','D'].forEach((c,i)=>s+=Rc(250,44+i*42,110,30,i==2?a:m2,i==2?1:.5,6)+T(265,65+i*42,c,16,i==2?g:m,700));return s+Ar(196,100,244,140,a,2.4)}
+}
+function coverSVG(p){
+ const W=400,H=250,h=coverKit(p[0]),fn=coverScenes[p[0]]
+ const s=fn?fn(h):h.T(200,140,esc(p[2]).slice(0,12),40,h.m)
+ const sd=h.I(999)
+ h.defs+=`<filter id="${h.u}h" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="2" seed="${sd}" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${sd+1}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.45" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter>`
+ h.defs+=`<filter id="${h.u}p"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="${sd+2}"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer></filter>`
+ return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(p[2])}" preserveAspectRatio="xMidYMid slice"><defs>${h.defs}</defs><rect width="${W}" height="${H}" fill="${h.g}"/><g filter="url(#${h.u}h)">${s}</g><rect width="${W}" height="${H}" filter="url(#${h.u}p)" style="mix-blend-mode:multiply"/></svg>`
+}
 
 /* ================= Paper Review ================= */
 window.v7reviews=function(extra){
@@ -1062,13 +1202,13 @@ window.v7reviews=function(extra){
  let field=sessionStorage.v7field||'All',mode=localStorage.v7view||'grid',q='';delete sessionStorage.v7field
  lib.innerHTML=`<div class="v7">
   <div class="v7-head"><div><div class="v7-kick">Paper Review</div><h1 class="v7-h">Paper Review</h1></div>
-   <div><p>논문 한 편이 던진 질문과 그 답을 따라가는 리뷰입니다. ${posts.length}편 · ${fields.length}개 분야 · ${years[0]}–${years.at(-1)}</p>
+   <div><p>Reviews of the papers I’ve read, one paper at a time.</p>
    <label class="v7-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.2"/><path d="M11 11l3.6 3.6"/></svg><input type="search" placeholder="논문 이름, 질문, 학회로 찾기" aria-label="논문 검색"></label></div></div>
-  <div class="v7-bar"><div class="v7-chips" role="toolbar" aria-label="분야">${['All',...fields].map(f=>`<button data-f="${esc(f)}" aria-pressed="${f===field}"><i style="--c:${f==='All'?'#121715':col(f)}"></i>${f==='All'?'전체':esc(f)}<span>${f==='All'?posts.length:posts.filter(p=>p[1]===f).length}</span></button>`).join('')}</div>
+  <div class="v7-bar"><div class="v7-chips" role="toolbar" aria-label="분야">${['All',...fields].map(f=>`<button data-f="${esc(f)}" aria-pressed="${f===field}">${f==='All'?'All papers':esc(f)}</button>`).join('')}</div>
    <div class="v7-views"><button data-m="grid">카드</button><button data-m="list">목록</button></div></div>
   <div class="v7-out"></div></div><div class="v7-peek"><img alt=""></div>`
  const out=$('.v7-out',lib),peek=$('.v7-peek',lib),pimg=$('img',peek)
- const plate=p=>{const src=reviewImage(p[0]),gen=src.startsWith('data:image/svg');return `<div class="v7-plate${gen?' gen':''}"><img loading="lazy" alt="${esc(p[2])} 원문 구조도" src="${src}"></div>`}
+ const plate=p=>`<div class="v7-plate cover">${coverSVG(p)}</div>`
  const card=p=>`<a class="v7-card" href="#${p[0]}" style="--c:${col(p[1])}">${plate(p)}<div class="v7-body"><div class="v7-meta"><i></i>${esc(venue(p))}</div><strong>${esc(p[2])}</strong><div class="v7-q">${esc(p[3])}</div><span class="v7-go">리뷰 읽기 →</span></div></a>`
  const row=(p,i)=>`<a class="v7-row" href="#${p[0]}" data-id="${p[0]}" style="--c:${col(p[1])}"><b>${String(i+1).padStart(2,'0')}</b><strong>${esc(p[2])}</strong><span class="v7-q">${esc(p[3])}</span><small>${esc(venue(p))}</small><span class="arr">→</span></a>`
  function render(){
@@ -1081,7 +1221,7 @@ window.v7reviews=function(extra){
   out.innerHTML=(k?`<div class="v7-count">${n}편 찾음</div>`:'')+groups.map(([f,ps])=>`<section class="v7-grp" style="--c:${col(f)}"><h2><i></i>${esc(f)}<span>${ps.length}편</span></h2>${mode==='grid'?`<div class="v7-cards">${ps.map(card).join('')}</div>`:`<div class="v7-rows">${ps.map(row).join('')}</div>`}</section>`).join('')
   reveal($$('.v7-card,.v7-row,.v7-grp>h2',out))
   if(mode==='list'&&matchMedia('(hover:hover)').matches)$$('.v7-row',out).forEach(r=>{
-   r.onmouseenter=()=>{pimg.src=reviewImage(r.dataset.id);peek.classList.add('on')}
+   r.onmouseenter=()=>{const p=posts.find(x=>x[0]===r.dataset.id);peek.innerHTML=p?coverSVG(p):'';peek.classList.add('on')}
    r.onmousemove=e=>{peek.style.left=Math.min(innerWidth-320,e.clientX+24)+'px';peek.style.top=Math.min(innerHeight-210,e.clientY-90)+'px'}
    r.onmouseleave=()=>peek.classList.remove('on')})
  }
@@ -1095,12 +1235,6 @@ window.v7reviews=function(extra){
 /* To publish: add a new entry at the FRONT of `insights` (newest date first).
    Optional extras per id below: rank ('lead' | 'major' | 'brief') and a headline figure. */
 window.newsMeta=Object.assign({
- 'world-map':{stat:['13편','World Models 논문을 여섯 연구 질문으로 묶음']},
- 'goal-cost':{stat:['16초','V-JEPA 2가 다음 행동 하나를 고르는 계산 시간']},
- 'latent-read':{stat:['90°','중심은 맞았지만 틀어진 T자 블록의 방향']},
- 'diamond':{stat:['7 / 1,000','Minecraft에서 다이아몬드를 얻은 횟수']},
- 'failure':{stat:['+3.63%p','텍스트 조건을 더한 Ctrl-World의 실패 보존율(FEP)']},
- 'roboact':{}
 },window.newsMeta||{})
 const artMode=id=>/failure|roboact|goal/.test(id)?'branches':/diamond/.test(id)?'signal':'ribbon'
 window.v7tech=function(extra){
@@ -1121,19 +1255,17 @@ window.v7tech=function(extra){
  const stat=it=>it.meta.stat?`<div class="v7-stat-in"><b>${esc(it.meta.stat[0])}</b><span>${esc(it.meta.stat[1])}</span></div>`:''
  const byDay={};briefs.forEach(b=>(byDay[b.date]=byDay[b.date]||[]).push(b))
  extra.innerHTML=`<div class="v7 v7-news">
-  <div class="v7-head"><div><div class="v7-kick">Tech Insight</div><h1>Tech Insight</h1></div><div><p>지금 비전·로보틱스 연구에서 무엇이 나왔고 어디로 가는지, 여러 소식을 모아 짧게 정리합니다. 가장 최근 소식이 맨 위에 옵니다.</p></div></div>
-  <div class="v7-dateline"><span>최근 업데이트 <b>${items[0].date}</b> · 소식 ${items.length}건</span><div class="v7-tags">${['전체',...cats].map((c,i)=>`<button data-c="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join('')}</div></div>
-  <a class="v7-lead" href="#${lead.id}" data-c="${esc(lead.cat)}"><div class="v7-lead-tx"><span class="v7-badge">Top story · ${esc(lead.cat)}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.hook)}</p>${lead.ans?`<p class="v7-ans">${esc(lead.ans)}</p>`:''}<div class="v7-byline"><time>${lead.date}</time><span>${lead.secs.length}개 꼭지</span></div></div>
+  <div class="v7-head"><div><div class="v7-kick">Tech Insight</div><h1>Tech Insight</h1></div><div><p>A place where I collect insights on recent computer vision research.</p></div></div>
+  <a class="v7-lead" href="#${lead.id}" data-c="${esc(lead.cat)}"><div class="v7-lead-tx"><span class="v7-badge">Top story · ${esc(lead.cat)}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.hook)}</p>${lead.ans?`<p class="v7-ans">${esc(lead.ans)}</p>`:''}<div class="v7-byline"><time>${lead.date}</time></div></div>
    <div class="v7-lead-art"><canvas aria-hidden="true"></canvas>${lead.meta.stat?`<div class="v7-stat"><b>${esc(lead.meta.stat[0])}</b><span>${esc(lead.meta.stat[1])}</span></div>`:''}</div></a>
   <div class="v7-sec">${major.map(it=>`<a class="v7-story" href="#${it.id}" data-c="${esc(it.cat)}"><div class="v7-cat">${esc(it.cat)}<time>${it.date}</time></div><h3>${esc(it.title)}</h3><p>${esc(it.ans||it.hook)}</p>${stat(it)}</a>`).join('')}</div>
-  <section class="v7-feed"><h2 class="v7-feedh">브리핑</h2>
-   ${Object.entries(byDay).map(([d,list])=>`<div class="v7-day"><time>${fmt(d)}</time><div>${list.map(it=>`<a class="v7-item" href="#${it.id}" data-c="${esc(it.cat)}"><div><div class="v7-cat">${esc(it.cat)}</div><h3>${esc(it.title)}</h3><p>${esc(it.ans||it.hook)}</p></div><div class="v7-fig">${it.meta.stat?`<b>${esc(it.meta.stat[0])}</b><span>${esc(it.meta.stat[1])}</span>`:''}</div></a>`).join('')}</div></div>`).join('')}
+  <section class="v7-feed"><div class="v7-chips v7-cats" role="toolbar" aria-label="Category">${['All stories',...cats].map((c,i)=>`<button data-c="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join('')}</div>
+   <div class="v7-list">${items.map(it=>`<a class="v7-li" href="#${it.id}" data-c="${esc(it.cat)}"><time>${it.date}</time><span class="v7-li-cat">${esc(it.cat)}</span><div><h3>${esc(it.title)}</h3><p>${esc(it.hook||it.ans)}</p></div><span class="arr">→</span></a>`).join('')}</div>
   </section></div>`
  dotArt($('.v7-lead-art canvas',extra),artMode(lead.id),lead.id)
- $$('.v7-tags button',extra).forEach(b=>b.onclick=()=>{$$('.v7-tags button',extra).forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c
-  $$('[data-c]',extra).filter(el=>el.tagName==='A').forEach(el=>el.style.display=c==='전체'||el.dataset.c===c?'':'none')
-  $$('.v7-day',extra).forEach(d=>d.style.display=$$('.v7-item',d).some(a=>a.style.display!=='none')?'':'none')})
- reveal($$('.v7-lead,.v7-story,.v7-item,.v7-feedh',extra))
+ $$('.v7-cats button',extra).forEach(b=>b.onclick=()=>{$$('.v7-cats button',extra).forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.c
+  $$('.v7-li',extra).forEach(el=>el.style.display=c==='All stories'||el.dataset.c===c?'':'none')})
+ reveal($$('.v7-lead,.v7-story,.v7-li',extra))
 }
 
 /* ================= Tech Insight article ================= */
@@ -1226,16 +1358,14 @@ function buildHome(){
   <div class="h-cta h-up"><a class="h-link" href="#reviews" data-field="${fs[0]}">${count(fs)} paper reviews ›</a></div>
   <div class="h-stage"><canvas aria-hidden="true" data-mode="${mode}"></canvas></div></section>`).join('')}
  <div class="h-grid">
-  <section class="h-cell white"><h2 class="h-up">Paper Review</h2><p class="h-sub h-up">${posts.length} papers across ${fields.length} fields, each read for the question it asks.</p>
+  <section class="h-cell white"><h2 class="h-up">Paper Review</h2><p class="h-sub h-up">Reviews of the papers I’ve read, one paper at a time.</p>
    <div class="h-cta h-up"><a class="h-btn" href="#reviews">Browse reviews</a></div>
-   <div class="h-thumbs">${recent.map(p=>`<span><img alt="" loading="lazy" src="${reviewImage(p[0])}"></span>`).join('')}</div></section>
-  <section class="h-cell"><h2 class="h-up">Tech Insight</h2><p class="h-sub h-up">What’s new in vision and robotics, briefly.</p>
+   <div class="h-thumbs">${recent.map(p=>`<span class="cover">${coverSVG(p)}</span>`).join('')}</div></section>
+  <section class="h-cell"><h2 class="h-up">Tech Insight</h2><p class="h-sub h-up">Insights on recent computer vision research, collected in one place.</p>
    <div class="h-cta h-up"><a class="h-btn" href="#tech">Read the briefing</a></div>
    <a class="h-news" href="#${top[0]}"><small>Top story · ${esc(top[2])}</small><strong>${esc(top[1])}</strong><p>${esc(topHook.slice(0,110))}${topHook.length>110?'…':''}</p>
     <ul>${news.slice(1,4).map(n=>`<li>${esc(n[1])}</li>`).join('')}</ul></a></section>
-  <section class="h-cell ink"><h2 class="h-up">By the numbers</h2><p class="h-sub h-up">Everything on this site, counted.</p>
-   <div class="h-nums"><div><b data-to="${posts.length}">0</b><span>papers reviewed</span></div><div><b data-to="${fields.length}">0</b><span>fields</span></div><div><b data-to="${insights.length}">0</b><span>briefings</span></div><div><b>${years[0]}–${String(years.at(-1)).slice(2)}</b><span>papers span</span></div></div></section>
-  <section class="h-cell white"><h2 class="h-up">Let’s talk<br>about vision.</h2><p class="h-sub h-up">KNU Computer Science · AIR Lab</p>
+  <section class="h-cell white wide"><h2 class="h-up">Let’s talk<br>about vision.</h2><p class="h-sub h-up">KNU Computer Science · AIR Lab</p>
    <div class="h-cta h-up"><a class="h-btn" href="#contact">Get in touch</a><a class="h-btn ghost" href="https://github.com/hnkyul" target="_blank" rel="noopener">GitHub</a></div>
    <div class="h-stage" style="height:240px;margin-top:auto"><canvas aria-hidden="true" data-mode="ribbon" data-key="contact"></canvas></div></section>
  </div>`
@@ -1804,4 +1934,48 @@ body>header>a{justify-self:center;display:flex;align-items:center;color:var(--in
  body>header nav{gap:12px!important}body>header nav a{font-size:13px!important}
  body>header nav.v7-r a[href*="github"]{display:none!important}
  .v7-logo{font-size:13px;letter-spacing:.07em}}
+
+#v7home .h-cell.wide{grid-column:1/-1;min-height:520px}
+.v7-dateline{justify-content:flex-start!important}
+.v7-item .v7-fig:empty{display:none}
+
+/* review covers */
+.v7-plate.cover{padding:0!important;background:none!important;display:block!important;position:relative}
+#library .v7-plate.cover svg,#library .v7-peek svg{position:absolute;inset:0;width:100%!important;height:100%!important;vertical-align:top}
+.h-thumbs span.cover{display:block!important;position:relative}.h-thumbs span.cover svg{position:absolute;inset:0}
+.v7-plate.cover svg,.h-thumbs .cover svg,.v7-peek svg{width:100%;height:100%;display:block;transition:transform .7s var(--ease)}
+.v7-card:hover .v7-plate.cover svg{transform:scale(1.035)}
+.h-thumbs span.cover{padding:0;overflow:hidden;border-radius:12px 12px 0 0}
+.v7-peek{padding:0!important;overflow:hidden}
+/* wordmark */
+.v7-logo{font:700 21px/1 "Hanken Grotesk",var(--sans)!important;letter-spacing:.07em!important;color:var(--ink)}
+@media(max-width:720px){.v7-logo{font-size:17px!important}}
+
+/* field index: a running line of serif names, ink on hover */
+.v7-bar{position:static!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;align-items:flex-end!important;gap:40px!important;padding:28px 0 30px!important;flex-wrap:nowrap}
+.v7-chips{display:block!important;overflow:visible!important;mask-image:none!important;-webkit-mask-image:none!important;flex:1;line-height:1.28;text-wrap:pretty}
+.v7-chips button{display:inline!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;font:400 clamp(26px,2.5vw,36px)/1.28 var(--serif)!important;letter-spacing:-.015em!important;color:#b9b6ab!important;cursor:pointer;transition:color .25s var(--ease)}
+.v7-chips button:not(:last-child)::after{content:",\00a0";color:#b9b6ab}
+.v7-chips button:hover{color:var(--ink)!important}
+.v7-chips button[aria-pressed=true]{color:var(--ink)!important;font-family:var(--head)!important;font-weight:650!important;letter-spacing:-.025em!important}
+.v7-chips button[aria-pressed=true]::after{font-family:var(--serif);font-weight:400}
+.v7-views{border:0!important;gap:16px;padding-bottom:6px}
+.v7-views button{height:auto!important;padding:0 0 3px!important;background:none!important;color:var(--faint)!important;font:500 14px var(--sans)!important;border-bottom:1.5px solid transparent!important;border-radius:0!important}
+.v7-views button:hover{color:var(--ink)!important}
+.v7-views button[aria-pressed=true]{background:none!important;color:var(--ink)!important;border-bottom-color:var(--ink)!important}
+@media(max-width:720px){.v7-chips button{font-size:22px!important}.v7-bar{padding:20px 0!important}}
+.v7 .v7-chips button[aria-pressed=true],.v7 .v7-chips button:hover{background:none!important;border-color:transparent!important;box-shadow:none!important}
+
+/* tech: fixed front page, then category index and a dated news list */
+.v7 .v7-feed{margin-top:88px!important;border-top:1px solid var(--line2);padding-top:34px}
+.v7-cats{margin-bottom:26px}
+.v7-list{border-top:1px solid var(--line)}
+.v7-li{display:grid;grid-template-columns:110px 170px minmax(0,1fr) 24px;gap:24px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);transition:background .2s}
+.v7-li:hover{background:rgba(255,255,255,.6)}
+.v7-li time{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.v7-li-cat{font:600 13px var(--sans);color:var(--brand)}
+.v7-li h3{font:600 20px/1.4 var(--sans)!important;letter-spacing:-.015em!important;margin:0 0 6px!important;color:var(--ink)!important;word-break:keep-all}
+.v7-li p{margin:0;font:400 15.5px/1.6 var(--serif);color:var(--muted);word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v7-li .arr{color:var(--brand);opacity:0;transition:.25s}.v7-li:hover .arr{opacity:1}
+@media(max-width:720px){.v7-li{grid-template-columns:1fr;gap:6px}.v7-li .arr{display:none}}
 </style></html>

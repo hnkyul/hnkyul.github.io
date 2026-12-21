@@ -219,4 +219,78 @@ main{overflow:clip}
  if(window.ResizeObserver)new ResizeObserver(refresh).observe(document.body)
  paint()
 })()
-</script></html>
+</script><style>
+:root{--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+body,body strong,body small,body b,body h1,body h2,body h3,body button,#extra article h1,#reader article h1,#extra article h2,#featured button,#extra .toc a{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body b,body small{font-size:14px;letter-spacing:-.01em;line-height:1.45;font-weight:550}
+header strong{font-weight:650;letter-spacing:-.045em}
+main h1{font-size:clamp(54px,7.5vw,104px);line-height:1.01;font-weight:700;letter-spacing:-.045em;word-spacing:.045em;margin:18px 0 24px}
+main h1 i{font-style:normal}
+main>p{font-size:clamp(17px,1.6vw,21px);line-height:1.55;letter-spacing:-.024em}
+main>b,#featured b{font-size:12px;letter-spacing:.09em;font-weight:650}
+#reader article h1,#extra article h1{font-size:clamp(30px,3.6vw,48px);line-height:1.17;letter-spacing:-.037em;text-wrap:balance;margin:18px 0 22px;font-weight:700}
+#extra article,#reader article{max-width:760px;letter-spacing:-.012em}
+article p,#extra article blockquote{font-size:clamp(16px,1.3vw,18px);line-height:1.77;letter-spacing:-.012em;margin:1.1em 0}
+article h2,#extra article h2{font-size:clamp(24px,2.3vw,32px);font-weight:670;letter-spacing:-.032em;line-height:1.27;margin:2.15em 0 .7em;border:0;padding:0;text-wrap:balance}
+article h3{letter-spacing:-.02em;line-height:1.4}
+#featured{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,66%) 1fr;min-height:330px;align-content:center;gap:26px;background:radial-gradient(ellipse at 86% 90%,#176a65,transparent 58%),linear-gradient(120deg,#081d22,#103a40);color:white;box-shadow:0 14px 38px #0c383312;border-radius:30px}
+#featured h2{font-size:clamp(26px,3vw,40px);line-height:1.22;text-wrap:balance;margin:16px 0 0}
+#featured b{color:#98e4ce;letter-spacing:.04em}
+#featured a{color:#f9fffc}
+#featured button{background:#ffffff20;color:white;padding:9px 15px;font-size:14px;font-weight:550}
+#featured button:hover{background:#ffffff40}
+#featured div:last-child{grid-column:1/-1}
+#featured svg{position:absolute;right:-8%;width:50%;top:50%;transform:translateY(-50%);z-index:-1;pointer-events:none}
+#archive #grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px 0 30px;margin:8px 0 0;overscroll-behavior-x:contain}
+#grid::-webkit-scrollbar{display:none}
+html.notes-motion #archive #grid>a,#archive #grid>a{animation:none;flex:0 0 min(84%,345px);scroll-snap-align:start;scroll-snap-stop:normal;box-shadow:0 5px 14px #0a302910}
+#grid h2{font-size:23px;line-height:1.27;font-weight:650;margin:10px 0 18px}
+#grid small{color:#60706f}
+#grid div{padding:24px}
+#grid svg{transition:scale .45s}
+#grid>a:hover svg{scale:1.035}
+.rail-tools{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.rail-tools button{display:grid;place-items:center;border:none;border-radius:50%;width:40px;height:40px;color:#16312c;background:#e0e6e5;cursor:pointer}
+.rail-tools button:hover{background:#ccdcd7}
+.rail-tools button:disabled{opacity:.35;cursor:default}
+.rail-tools span{margin-right:8px;font-variant-numeric:tabular-nums;font-size:14px;color:#46655e}
+@media(max-width:760px){
+#featured{grid-template-columns:1fr;min-height:360px;align-content:end;background:linear-gradient(0deg,#092429 0%,#103a40 60%,#165753)}
+#featured svg{width:88%;top:0;right:-14%;opacity:.65;mask-image:linear-gradient(black 48%,transparent 82%)}
+#featured h2{font-size:26px}#featured b{font-size:11px}#grid h2{font-size:21px}
+#archive #grid{gap:14px}#grid div{padding:20px}
+main h1{font-size:clamp(45px,14vw,72px)}
+}
+@media(prefers-reduced-motion:reduce){#grid>a:hover svg{scale:1}}
+
+
+@media(min-width:801px){main canvas{width:53%;height:86%;top:7%}main{padding-block:clamp(96px,13vh,155px)}}
+</style>
+<script>
+(()=>{
+const grid=document.getElementById('grid')
+grid.setAttribute('aria-label','논문 리뷰 둘러보기');grid.setAttribute('role','region');grid.tabIndex=0
+featured.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 500 400" aria-hidden="true"><defs><linearGradient id="silk" x2="1" y2="1"><stop stop-color="#f4ffe6"/><stop offset=".44" stop-color="#53e5c4"/><stop offset="1" stop-color="#7aaafc"/></linearGradient></defs><g fill="none" stroke="url(#silk)" stroke-width="1.45">'+Array.from({length:74},(_,i)=>'<ellipse cx="'+(220+i*.97)+'" cy="200" rx="166" ry="'+(40+i*.95)+'" transform="rotate('+(-61+i*1.64)+' 250 200)" opacity="'+(.28+.65*i/74)+'"/>').join('')+'</g></svg>')
+const tools=document.createElement('div');tools.className='rail-tools'
+tools.innerHTML='<span></span>'+['이전 논문','다음 논문'].map((t,i)=>'<button aria-label="'+t+'" aria-controls="grid"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(i?'M7 4l6 6-6 6':'M13 4l-6 6 6 6')+'"/></svg></button>').join('')
+grid.after(tools)
+const [prev,next]=tools.querySelectorAll('button')
+function update(){
+ if(!grid.clientWidth||!grid.children.length)return
+ const left=grid.scrollLeft,max=grid.scrollWidth-grid.clientWidth
+ tools.hidden=max<2;prev.disabled=left<2;next.disabled=left>=max-2
+ const cards=[...grid.children].filter(a=>{const x=a.getBoundingClientRect().left-grid.getBoundingClientRect().left;return x+a.offsetWidth*.5>0&&x+a.offsetWidth*.5<grid.clientWidth})
+ if(cards.length){const n=[...grid.children].indexOf(cards[0])+1;tools.firstChild.textContent=n+(cards.length>1?'–'+(n+cards.length-1):'')+' / '+grid.children.length}
+}
+function move(dir){
+ const left=grid.getBoundingClientRect().left
+ const offsets=[...grid.children].map(a=>a.getBoundingClientRect().left-left)
+ const delta=dir>0?offsets.find(x=>x>2):offsets.reverse().find(x=>x< -2)
+ if(delta!=null)grid.scrollBy({left:delta,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+prev.onclick=()=>move(-1);next.onclick=()=>move(1)
+grid.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const dir=e.key==='ArrowRight'?1:-1;if(e.target===grid)move(dir);else (dir>0?e.target.nextElementSibling:e.target.previousElementSibling)?.focus()}})
+grid.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(grid);addEventListener('hashchange',()=>requestAnimationFrame(update));update()
+})()
+</script>
+</html>

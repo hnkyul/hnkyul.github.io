@@ -106,4 +106,62 @@ function slide(step){curr=(curr+step+insights.length)%insights.length;const [id,
 function toggleMotion(){paused=!paused;pauseBtn.textContent=paused?'Play':'Pause';switched=performance.now()}
 function tick(now){if(!paused&&!home.hidden&&!document.hidden){if(now-last>65){phase+=.005;draw(phase);last=now}if(now-switched>8500&&!featured.matches(':hover,:focus-within'))slide(1)}requestAnimationFrame(tick)}
 pauseBtn.textContent=paused?'Play':'Pause';slide(0);requestAnimationFrame(tick)
+</script><style>
+body{background:#f5f6f7}
+header{position:sticky;top:0;z-index:10;height:auto;min-height:66px;padding:10px 0;background:rgba(245,246,247,.89);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 0 0 12vw rgba(245,246,247,.89);clip-path:inset(0 -12vw)}
+header nav{margin:0}
+header nav a{border:0;font-size:14px;font-weight:500}
+header nav a.active{background:#dceee8;color:#075c50}
+html{scroll-padding-top:100px}
+#side{top:72px;max-height:calc(100vh - 80px)}
+main{overflow:clip}
+#archive>h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em}
+#featured{background:linear-gradient(115deg,#e0efe9,#fdfefe);border:none;border-radius:26px;padding:clamp(22px,4vw,48px);margin-bottom:clamp(52px,8vw,96px)}
+#featured h2{letter-spacing:-.035em}
+#featured button{background:#fff;border:0;box-shadow:0 2px 8px #123e3710}
+#grid>a{border:0;border-radius:24px;box-shadow:0 5px 22px #122d2910;transition:transform .34s,box-shadow .34s}
+#grid>a:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 14px 36px #122d2920}
+#grid h2{letter-spacing:-.035em}
+@media(max-width:850px){header{position:relative;clip-path:none;box-shadow:none}html{scroll-padding-top:12px}#grid>a{border-radius:20px}}
+@media(prefers-reduced-motion:reduce){#grid>a:hover{transform:none}#grid>a{transition:none}}
+
+#read-progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#106254,#27b58d);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:999}
+@keyframes notes-enter{from{opacity:.14;translate:0 36px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+ html.notes-motion :is(#grid>a,#extra>.row,article figure,article h2,#featured){
+ animation:notes-enter linear both;animation-timeline:view();animation-range:entry 0% cover 9%}
+ html.notes-motion #grid>a:nth-child(3n+2){animation-range:entry 0% cover 11%}
+ html.notes-motion #grid>a:nth-child(3n){animation-range:entry 0% cover 13%}
+ html.notes-motion :is(#grid>a,#extra>.row):focus-visible{animation:none}
+ }}
+@media print{#read-progress{display:none}html.notes-motion :is(#grid>a,#extra>.row,article figure,article h2,#featured){animation:none}}
+</style>
+<div id="read-progress" aria-hidden="true"></div>
+<script>
+(()=>{
+ const root=document.documentElement,bar=document.getElementById('read-progress')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const title=home.querySelector('h1')
+ let queued=false
+ function paint(){
+   queued=false
+   const y=Math.max(0,scrollY),total=root.scrollHeight-innerHeight
+   bar.style.transform='scaleX('+(total>0?Math.min(1,y/total):0)+')'
+   const active=!paused&&!reduce.matches
+   root.classList.toggle('notes-motion',active)
+   const p=active&&!home.hidden?Math.min(1,y/Math.max(1,home.offsetHeight)):0
+   c.style.transform='translateY('+p*42+'px) rotate('+p*42+'deg) scale('+(1-.28*p)+')'
+   c.style.opacity=1-.75*p
+   title.style.transform='translateY('+p*24+'px)'
+   title.style.opacity=1-.68*p
+ }
+ function refresh(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+ addEventListener('scroll',paint,{passive:true})
+ for(const type of ['resize','hashchange','pageshow']) addEventListener(type,refresh,{passive:true})
+ pauseBtn.addEventListener('click',refresh)
+ reduce.addEventListener('change',()=>{paused=reduce.matches;pauseBtn.textContent=paused?'Play':'Pause';refresh()})
+ if(window.ResizeObserver)new ResizeObserver(refresh).observe(document.body)
+ paint()
+})()
 </script></html>

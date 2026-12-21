@@ -69,6 +69,23 @@ function reviewImage(id){
  if(wm[key])return wm[key].match(/src="(data:image[^"]+)"/)[1]
  return 'data:image/png;base64,'+figures[posts.findIndex(p=>p[0]===id)][1]
 }
+const reviewTopics={
+ mva:['행동과 접촉','시각적 행동 조건화'],robotzero:['행동과 접촉','접촉 예측'],
+ tracegen:['3D 궤적','로봇 간 전이 학습'],mu0:['3D 궤적','상호작용 지점 예측'],
+ lewm:['표현 학습','JEPA'],vjepa2:['행동 계획','잠재 공간 계획'],simpact:['행동 계획','물리 시뮬레이션'],
+ dreamer4:['상상 학습','모델 기반 강화학습'],worldtour:['공간 생성','카메라 경로 제어'],worldtruth:['실패 평가','실패 사건 재현'],
+ fsfm:['얼굴 표현 학습','자기지도 사전학습'],restrav:['시간적 일관성','지각적 직선화'],vera:['설명 가능한 이상 탐지','VLM 질문 학습']
+}
+function reviewTree(current){
+ return '<b>PAPER REVIEW</b>'+[...new Set(posts.map(p=>p[1]))].map(category=>{
+ const group=posts.filter(p=>p[1]===category)
+ const topics=[...new Set(group.map(p=>reviewTopics[p[0]][0]))]
+ return '<details '+(current[1]===category?'open':'')+'><summary>'+category+' <span>'+group.length+'</span></summary>'+topics.map(topic=>{
+ const papers=group.filter(p=>reviewTopics[p[0]][0]===topic)
+ return '<details class="subtopic" '+(papers.includes(current)||topics.length===1?'open':'')+'><summary>'+topic+' <span>'+papers.length+'</span></summary>'+papers.map(p=>'<a '+(p===current?'class="current" aria-current="page"':'')+' href="#'+p[0]+'" title="'+p[6]+'">'+p[2]+'<small>'+reviewTopics[p[0]][1]+'</small></a>').join('')+'</details>'
+ }).join('')+'</details>'
+ }).join('')+'<details><summary>VLA</summary><small>Coming soon</small></details>'
+}
 function show(){
 let k=location.hash.slice(1),p=posts.find(x=>x[0]===k),reading=!!p||k==='reviews'||k.startsWith('cat-'),other=['tech','contact'].includes(k)
 reader.hidden=!reading;home.hidden=arc.hidden=reading||other;extra.hidden=!other
@@ -76,10 +93,16 @@ document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('active'
 document.title='Hankyul’s Vision Notes'
 if(reading){
 p=p||posts.find(x=>'cat-'+x[0]===k)||posts.find(x=>x[0]==='vjepa2')
-side.innerHTML='<b>PAPER REVIEW</b>'+[...new Set(posts.map(x=>x[1]))].map(t=>'<details '+(p[1]===t?'open':'')+'><summary>'+t+'</summary>'+posts.filter(x=>x[1]===t).map(x=>'<a class="'+(p===x?'current':'')+'" href="#'+x[0]+'">'+x[6]+'</a>').join('')+'</details>').join('')+['VLA'].map(t=>'<details><summary>'+t+'</summary><small>Coming soon</small></details>').join('')
+side.innerHTML=reviewTree(p)
 route(p[0])
+art.querySelector('h1').insertAdjacentHTML('beforebegin','<div class="topic-label">'+reviewTopics[p[0]].map(label=>'<span>'+label+'</span>').join('')+'</div>')
+if(innerWidth>850){
+ const link=side.querySelector('.current')
+ side.scrollTop=Math.max(0,link.getBoundingClientRect().top-side.getBoundingClientRect().top-side.clientHeight*.55)
+}
+
 }else if(other){extra.innerHTML=k==='tech'?'<b>TECH INSIGHT</b><h1>Tech Insight</h1>':'<b>CONTACT</b><h1>Hankyul Jo</h1><p>Computer Vision · Deepfake Detection · Video Anomaly Detection</p><p><a href="mailto:ys081302@gmail.com">ys081302@gmail.com</a></p><p><a href="https://github.com/hnkyul">GitHub</a> · <a href="https://hnkyul.github.io/">개인 홈페이지</a></p>'}
-else{draw();document.querySelector('#grid').innerHTML=[...posts.slice(3),...posts.slice(0,3)].map(([id,t,n,h,d,w],i)=>`<a href="#${id}"><img alt="" loading="lazy" src="${reviewImage(id)}"><div><b>${t}</b><h2>${n} · ${h}</h2><small>${w}</small></div></a>`).join('')}
+else{draw();document.querySelector('#grid').innerHTML=[...posts.slice(3),...posts.slice(0,3)].map(([id,t,n,h,d,w],i)=>`<a href="#${id}"><img alt="" loading="lazy" src="${reviewImage(id)}"><div><b>${t} <span class="card-topic">${reviewTopics[id][0]}</span></b><h2>${n} · ${h}</h2><small>${w}</small></div></a>`).join('')}
 scrollTo(0,0)
 }
 onhashchange=show;
@@ -347,4 +370,13 @@ grid.addEventListener('scroll',update,{passive:true});new ResizeObserver(update)
 #reader .review-quote{font:italic 20px/1.5 Georgia;color:#086c59;padding-left:18px;margin:24px 0;border-left:3px solid}
 @media(max-width:580px){#reader .flow4{grid-template-columns:1fr}#reader .guide-scroll table{font-size:13px}#reader .guide-scroll td,#reader .guide-scroll th{padding:8px 5px;word-break:normal}}
 </style>
-</html>
+<style>
+#side summary span{font-size:12px;font-weight:500;color:#50716b;margin-left:4px}
+#side details.subtopic{margin:8px 0 0 8px;border:none;padding:5px 0;font-size:14px;color:#245a50}
+#side .subtopic a{margin:5px 0 0 10px;padding:9px 12px;font-weight:650;line-height:1.3;border-radius:10px}
+#side .subtopic a:hover{background:#e7efec}
+#side .subtopic a small{font-size:12px;font-weight:450;color:#42655d;margin:4px 0 0}
+.topic-label{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.topic-label span,.card-topic{display:inline-block;background:#e1efe9;color:#116353;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:550;line-height:1.45;white-space:normal}
+.card-topic{margin-left:5px;font-size:12px}
+</style></html>

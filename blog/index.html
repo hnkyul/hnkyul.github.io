@@ -1211,14 +1211,14 @@ function buildHome(){
  const top=news[0],topHook=plain(((top[4]||[])[0]||[])[1]||'')
  const years=posts.map(year).filter(Boolean).sort()
  const tracks=[
-  ['Deepfake Detection','Is this face real?','Clues that tell a generated face or video from a real one — and whether they survive a generator the detector has never seen.',['Deepfake','AIGV Detection','AI Image Detection'],'face','alt'],
-  ['Video Anomaly Detection','Is something unusual happening?','Learning the questions that separate normal from abnormal, and detectors that can say why a moment was flagged.',['VAD','Anomaly Detection','OOD Detection'],'signal','white'],
-  ['World Models','What happens next?','Models that imagine the outcome before a robot acts — and how honestly that imagination shows a failure.',['World Models','Diffusion Models','3D Vision'],'branches','alt']]
+  ['World Models','What happens next?','What a model must represent about a world — objects, motion, cause — to predict it, and how to check that the prediction rests on the right structure.',['World Models','Diffusion Models','3D Vision'],'branches','alt'],
+  ['Video Anomaly Detection','Why was this flagged?','Opening a model’s visual encoder to ask which features carry real evidence of an anomaly, and which are incidental cues.',['VAD','Anomaly Detection','OOD Detection'],'signal','white'],
+  ['Deepfake Detection','What do generators get wrong?','The structure generated video fails to keep, and why detectors that learn shortcuts stop working.',['Deepfake','AIGV Detection','AI Image Detection'],'face','alt']]
  const recent=['mva','tracegen','vjepa2'].map(id=>posts.find(p=>p[0]===id)).filter(Boolean)
  const el=document.createElement('div');el.id='v7home'
  el.innerHTML=`
- <section class="h-film"><canvas aria-hidden="true"></canvas><div class="h-film-tx"><p>Hankyul Jo · Vision Notes</p><h1>Sees what’s<br>real</h1><a href="#reviews">Read the papers <span>→</span></a></div><button class="h-pause" type="button"></button></section>
- <section class="h-tile h-hero"><p class="h-k h-up">Computer Vision Researcher</p><h2 class="h-up">Reading how models see.</h2>
+ <section class="h-film"><canvas aria-hidden="true"></canvas><div class="h-film-tx"><p>Hankyul Jo · Vision Notes</p><h1>Understanding<br>how vision works</h1><a href="#reviews">Read the papers <span>→</span></a></div><button class="h-pause" type="button"></button></section>
+ <section class="h-tile h-hero"><p class="h-k h-up">Computer Vision Researcher</p><h2 class="h-up">Asking why models work, not just how well.</h2>
   <p class="h-sub h-up">컴퓨터 비전을 공부하고 연구하며 만난 질문과 실험, 논문을 기록합니다.</p>
   <div class="h-cta h-up"><a class="h-btn" href="#reviews">Read the papers</a><a class="h-btn ghost" href="#tech">Latest briefing</a></div>
   <div class="h-stage"><canvas aria-hidden="true" data-mode="ribbon"></canvas></div></section>

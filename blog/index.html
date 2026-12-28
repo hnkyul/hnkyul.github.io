@@ -1053,7 +1053,7 @@ function dotArt(cv,mode,key){
 }
 
 /* ---------- reveal ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'})
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'300% 0px 15% 0px'})
 const reveal=els=>els.forEach((el,i)=>{el.classList.add('v7-rv');el.style.transitionDelay=Math.min(i%6,5)*50+'ms';reduce?el.classList.add('in'):io.observe(el)})
 
 /* ---------- data helpers ---------- */
@@ -1403,7 +1403,7 @@ function buildHome(){
  filmShader($('.h-film canvas',el),$('.h-pause',el))
  $$('.h-stage canvas',el).forEach(cv=>dotArt(cv,cv.dataset.mode,cv.dataset.key||cv.dataset.mode))
  $$('[data-field]',el).forEach(a=>a.onclick=()=>{sessionStorage.v7field=a.dataset.field})
- const up=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');up.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+ const up=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');up.unobserve(e.target)}}),{rootMargin:'300% 0px 10% 0px'})
  $$('.h-up',el).forEach((n,i)=>{n.style.transitionDelay=(i%4)*90+'ms';reduce?n.classList.add('in'):up.observe(n)})
  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,to=+b.dataset.to,t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1300);b.textContent=Math.round(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(tick)};reduce?b.textContent=to:requestAnimationFrame(tick)}),{threshold:.6})
  $$('b[data-to]',el).forEach(b=>cio.observe(b))
@@ -1412,12 +1412,41 @@ function buildHome(){
  addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);onScroll()
 }
 
+/* ---------- review post: core block at the top, what to read next at the end ---------- */
+function firstSentence(t){t=t.replace(/\s+/g,' ').trim();const m=t.match(/^.+?(?:다|요)\.(?=\s|$)/)||t.match(/^.+?[.!?](?=\s|$)/);let s=m?m[0]:t;return s.length>180?s.slice(0,178)+'…':s}
+/* first sentence with its own markup kept (superscripts, KaTeX, bold) */
+function sentenceHTML(c){
+ const raw=c.textContent,m=raw.match(/^[\s\S]+?(?:다|요)\.(?=\s|$)/)||raw.match(/^[\s\S]+?[.!?](?=\s|$)/)
+ if(!m||m[0].replace(/\s+/g,' ').length>220)return esc(firstSentence(raw))
+ let need=m[0].length,node,w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT)
+ while((node=w.nextNode())){if(node.data.length>=need)break;need-=node.data.length}
+ if(!node)return esc(firstSentence(raw))
+ const r=document.createRange();r.setStart(c,0);r.setEnd(node,need)
+ const d=document.createElement('div');d.appendChild(r.cloneContents());return d.innerHTML.trim()
+}
+function enhancePost(){
+ const k=location.hash.slice(1),p=posts.find(x=>x[0]===k),art=$('#reader article')
+ if(!p||!art||$('.v7-core',art))return
+ const secs=$$('h2',art).map(h=>{let n=h.nextElementSibling;while(n&&!/^(P|UL|OL|H2|NAV)$/.test(n.tagName))n=n.nextElementSibling;if(!n||!/^(P|UL|OL)$/.test(n.tagName))return null;if(n.tagName!=='P')n=$('li',n)||n;const c=n.cloneNode(true);$$('ul,ol',c).forEach(x=>x.remove());$$('annotation',c).forEach(x=>x.remove());$$('.katex',c).forEach(x=>{if($('.katex-html',x))$$('.katex-mathml',x).forEach(y=>y.remove())});return c.textContent.trim()?[h.textContent.trim(),sentenceHTML(c)]:null}).filter(Boolean)
+ const at=$(':scope>nav',art)||$('h2',art)
+ if(at)at.insertAdjacentHTML('beforebegin',`<aside class="v7-core" aria-label="핵심"><b>핵심</b>${p[3]?`<div class="v7-core-q">${esc(p[3])}</div>`:''}${secs.length?`<dl>${secs.map(([h,s])=>`<div><dt>${esc(h)}</dt><dd>${s}</dd></div>`).join('')}</dl>`:''}</aside>`)
+ const same=posts.filter(x=>x[1]===p[1]),i=same.indexOf(p),prev=same[i-1],next=same[i+1]
+ const tp=new Set(reviewTopics[p[0]]||[]),used=new Set([p[0],prev&&prev[0],next&&next[0]])
+ const score=x=>(reviewTopics[x[0]]||[]).filter(t=>tp.has(t)).length*2+(x[1]===p[1]?1:0)
+ const rel=posts.filter(x=>!used.has(x[0])&&score(x)>1).sort((a,b)=>score(b)-score(a)).slice(0,3)
+ const nx=(x,lab)=>`<a class="v7-nx" href="#${x[0]}" style="--c:${col(x[1])}"><small>${lab}</small><strong>${esc(x[2])}</strong><span>${esc(x[3]||'')}</span></a>`
+ const cards=[prev&&nx(prev,'이전 · '+prev[1]),next&&nx(next,'다음 · '+next[1]),...rel.map(x=>nx(x,'관련 · '+((reviewTopics[x[0]]||[]).find(t=>tp.has(t))||x[1])))].filter(Boolean)
+ art.insertAdjacentHTML('beforeend',`<nav class="v7-next" aria-label="이어서 읽기"><div class="v7-next-h">이어서 읽기</div><div class="v7-next-grid">${cards.join('')}</div><div class="v7-next-links"><a href="#reviews">← 전체 리뷰</a><a href="#reviews" data-field="${esc(p[1])}">${esc(p[1])} 리뷰 ${same.length}편 →</a></div></nav>`)
+ const f=$('.v7-next [data-field]',art);if(f)f.onclick=()=>{sessionStorage.v7field=f.dataset.field}
+}
+
 /* ---------- hook into view changes ---------- */
 function sync(){
  setLogo()
  const k=location.hash.slice(1)||'all',extra=$('#extra'),v=document.documentElement.dataset.view
  if(v==='home'){document.documentElement.dataset.v7='home';buildHome();dispatchEvent(new Event('scroll'))}
  else if(v!=='reviews'&&v!=='tech'&&v!=='techpost')delete document.documentElement.dataset.v7
+ if(v==='review')enhancePost()
 }
 window.v7sync=sync;addEventListener('hashchange',()=>setTimeout(sync,30));setTimeout(sync,30)
 })();
@@ -1818,7 +1847,7 @@ body>footer{font:400 13px/1 var(--sans)!important}
 /* ---------- responsive ---------- */
 @media(max-width:1100px){
  .v7-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .v7-row{grid-template-columns:36px minmax(0,1fr) 140px 20px}.v7-row .v7-q{display:none}
+ .v7-row{grid-template-columns:36px minmax(0,1fr) 140px 20px;grid-template-areas:'n t v a' 'n q v a';row-gap:4px}.v7-row b{grid-area:n}.v7-row strong{grid-area:t}.v7-row .v7-q{grid-area:q}.v7-row small{grid-area:v}.v7-row span.arr{grid-area:a}
  html[data-v7=techpost] #extra .tech-layout{grid-template-columns:minmax(0,1fr)!important}
  html[data-v7=techpost] #extra .tech-layout>.toc{display:none!important}
 }
@@ -1829,7 +1858,7 @@ body>footer{font:400 13px/1 var(--sans)!important}
  .v7-cards,.v7-sec{grid-template-columns:1fr}
  .v7-bar{top:68px;flex-wrap:wrap}
  .v7-views{display:none}
- .v7-row{grid-template-columns:minmax(0,1fr) 20px}.v7-row b,.v7-row small{display:none}
+ .v7-row{grid-template-columns:minmax(0,1fr) 20px;grid-template-areas:'t a' 'q a'}.v7-row b,.v7-row small{display:none}
  .v7-lead{grid-template-columns:1fr}.v7-lead-art{min-height:240px;order:-1}
  .v7-day{grid-template-columns:1fr;gap:4px}.v7-day>time{position:static}
  .v7-item{grid-template-columns:1fr;gap:10px}.v7-item .v7-fig{text-align:left}
@@ -2014,6 +2043,35 @@ body>header>a{justify-self:center;display:flex;align-items:center;color:var(--in
 html[data-view=review] #reader article p.review-meta{font-size:15px!important;line-height:1.6!important;color:var(--ink2)!important;margin:6px 0 10px!important}
 
 
+
+/* ---------- re-reading flow (2026-12-28): title first, core block, what to read next ---------- */
+@media(max-width:1100px){
+ html[data-view=review] #reader #chapters{grid-row:1}
+ html[data-view=review] #reader>article{grid-row:2}
+ html[data-view=review] #reader>#side{grid-row:3;margin-top:24px}
+}
+html[data-view=review] #reader #side .facts{display:none!important}
+html[data-view=review] #reader article h2{scroll-margin-top:120px}
+.v7-core{box-sizing:border-box;width:auto!important;max-width:none!important;margin:28px 0 40px;padding:20px 24px 22px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;background:var(--surface)}
+.v7-core>b{display:block;font:600 12px var(--sans);letter-spacing:.06em;color:var(--brand)}
+.v7-core-q{margin:8px 0 14px;font:600 19px/1.5 var(--sans);color:var(--ink);word-break:keep-all;letter-spacing:-.01em}
+.v7-core dl{display:grid;gap:10px;margin:0}
+.v7-core dl>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px}
+.v7-core dt{font:600 13px/1.7 var(--sans);color:var(--muted)}
+.v7-core dd{margin:0;font:400 15.5px/1.7 var(--serif);color:var(--ink2);word-break:keep-all}
+.v7-next{display:block!important;margin:64px 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.v7-next-h{font:650 22px/1.3 var(--head);letter-spacing:-.02em;color:var(--ink);margin-bottom:16px}
+.v7-next-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.v7-nx{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;background:#fff;color:var(--ink)!important;text-decoration:none!important;transition:transform .25s var(--ease),box-shadow .25s}
+.v7-nx:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(10,40,34,.35)}
+.v7-nx small{font:500 12px var(--sans);color:var(--muted)}
+.v7-nx strong{font:650 16px/1.35 var(--sans)}
+.v7-nx span{font:400 14px/1.55 var(--sans);color:var(--ink2);word-break:keep-all}
+.v7-next-links{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font:500 14px var(--sans)}
+.v7-next-links a{color:var(--brand)!important;text-decoration:none!important}
+@media(max-width:800px){.v7-core{padding:18px}.v7-core dl>div{grid-template-columns:1fr;gap:2px}}
+.v7-core dd strong,.v7-core dd b,.v7-core dd em,.v7-core dd a,.v7-core dd code{display:inline!important;font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;margin:0!important;padding:0!important;color:inherit!important;background:none!important}
+.v7-core dd strong,.v7-core dd b{font-weight:650!important}
 </style>
 <script>
 function wmRatio(el){

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hankyul’s Vision Notes</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch(e){}</script><title>Hankyul’s Vision Notes</title>
 <style>.formula{font:1.13rem/2 Georgia,serif;background:#e6f2ed;padding:18px;margin:20px 0;overflow-wrap:anywhere;text-align:center}article h3{font-size:1.35rem;margin-top:40px;line-height:1.5}article p{overflow-wrap:anywhere}article small{letter-spacing:0}
 *{box-sizing:border-box}body{margin:auto;background:#f7f9f8;color:#102e2a;font:16px system-ui,sans-serif}header,main,footer{width:min(88%,1160px);margin:auto}header,footer,section{display:flex;align-items:center;justify-content:space-between}header{height:90px;border-bottom:1px solid #ccdad6}strong{font:700 21px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:10px}small,b{font:13px monospace;letter-spacing:1px}b{color:#007668}main{position:relative;isolation:isolate;padding:clamp(95px,15vh,190px) 0}canvas{position:absolute;right:0;top:0;width:60%;height:100%;z-index:-1}h1{font:normal clamp(68px,8.5vw,130px)/.93 Georgia;letter-spacing:-.065em;margin:28px 0}i{color:#007668}p{line-height:1.8;color:#465f59;word-break:keep-all}section{border-top:1px solid #bccfc9;padding:25px 0}h2{margin:0;font-size:21px}section span{font-size:15px;color:#526963}footer{padding:28px 0;border-top:1px solid #d4dfdb;color:#516962;font-size:14px}@media(max-width:800px){header small{display:none}canvas{width:100%;height:260px;top:auto;bottom:0}main{padding:65px 0 245px}section{align-items:start;gap:10px;flex-direction:column}p{font-size:15px}}
 </style><header><a href="#all" aria-label="Home"><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#007668" stroke-width="2"><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(-38 17 17)"/><ellipse cx="17" cy="17" rx="15" ry="9" transform="rotate(38 17 17)"/><circle cx="17" cy="17" r="3" fill="#007668"/></svg>Hankyul</strong></a><nav><a href="#reviews">Paper Review</a><a href="#tech">Tech Insight</a><a href="#contact">Contact</a></nav></header>
@@ -121,7 +121,7 @@ if(innerWidth>850){
  side.scrollTop=Math.max(0,link.getBoundingClientRect().top-side.getBoundingClientRect().top-side.clientHeight*.55)
 }
 
-}else if(other){extra.innerHTML=k==='tech'?'<b>TECH INSIGHT</b><h1>Tech Insight</h1>':'<b>CONTACT</b><h1>Hankyul Jo</h1><p>Computer Vision · Deepfake Detection · Video Anomaly Detection</p><p><a href="mailto:ys081302@gmail.com">ys081302@gmail.com</a></p><p><a href="https://github.com/hnkyul">GitHub</a> · <a href="https://hnkyul.github.io/">개인 홈페이지</a></p>'}
+}else if(other){extra.innerHTML=k==='tech'?'<b>TECH INSIGHT</b><h1>Tech Insight</h1>':'<b>CONTACT</b><h1>Hankyul Jo</h1><p>World Models · Vision-Language-Action Models · World Action Models</p><p>Computer Vision · Deepfake Detection · Video Anomaly Detection</p><p><a href="mailto:ys081302@gmail.com">ys081302@gmail.com</a></p><p><a href="https://github.com/hnkyul">GitHub</a> · <a href="https://hnkyul.github.io/">개인 홈페이지</a></p>'}
 else{draw();document.querySelector('#grid').innerHTML=[...posts.slice(3),...posts.slice(0,3)].map(([id,t,n,h,d,w],i)=>`<a href="#${id}"><img alt="" loading="lazy" src="${reviewImage(id)}"><div><b>${t} <span class="card-topic">${reviewTopics[id][0]}</span></b><h2>${n} · ${h}</h2><small>${w}</small></div></a>`).join('')}
 scrollTo(0,0)
 }
@@ -1000,6 +1000,7 @@ body>main.launch canvas{align-self:center}
 </style><script id="v7js">/* ===== Vision Notes v7 behaviour (2026-12-21) ===== */
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const isDark=()=>document.documentElement.dataset.theme==='dark'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 const plain=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
@@ -1014,7 +1015,14 @@ const setLogo=()=>{const hd=$('body>header');if(!hd||hd.dataset.v7)return;hd.dat
  const L=document.createElement('nav'),Rt=document.createElement('nav');L.className='v7-l';Rt.className='v7-r'
  links.forEach(a=>(/contact/.test(a.hash)?Rt:L).append(a))
  Rt.insertAdjacentHTML('beforeend','<a href="https://github.com/hnkyul" target="_blank" rel="noopener">GitHub ↗</a>')
- $('nav',hd).remove();hd.prepend(L);hd.append(Rt)}
+ $('nav',hd).remove();hd.prepend(L);hd.append(Rt)
+ const tb=document.createElement('button');tb.type='button';tb.className='v7-theme';Rt.append(tb)
+ const show=()=>{const d=isDark();tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');tb.title=d?'Light mode':'Dark mode'
+  tb.innerHTML=d?'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 11.9A7.2 7.2 0 0 1 8.1 3.2a7.2 7.2 0 1 0 8.7 8.7z"/></svg>'}
+ tb.onclick=()=>{const d=!isDark();if(d)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme
+  try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
+  show();if(reduce)live.forEach(cv=>cv.redraw&&cv.redraw())}
+ show()}
 
 /* ---------- shared generative art (dot fields, same family as the home ribbon) ---------- */
 function seedOf(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>((h=Math.imul(h^(h>>>15),2246822507)^Math.imul(h^(h>>>13),3266489909))>>>0)/4294967296}
@@ -1026,7 +1034,7 @@ function dotArt(cv,mode,key){
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return
   if(cv.width!==w*2){cv.width=w*2;cv.height=h*2}
   g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,w,h)
-  const dot=(x,y,r,a,c)=>{g.fillStyle=c||`rgba(11,114,98,${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+  const dk=isDark(),dot=(x,y,r,a,c)=>{g.fillStyle=c||(dk?`rgba(98,201,179,${a})`:`rgba(11,114,98,${a})`);g.beginPath();g.arc(x,y,r,0,7);g.fill()}
   if(mode==='face'){ /* a face-like oval of samples, one region masked out */
    const cx=w/2,cy=h/2,R=Math.min(w,h)*.36,mx=cx-R*.36,my=cy-R*.18,mr=R*.3+Math.sin(t*.0012)*R*.05
    for(let y=-R*1.2;y<=R*1.2;y+=9)for(let x=-R;x<=R;x+=9){
@@ -1046,16 +1054,16 @@ function dotArt(cv,mode,key){
    for(let b=0;b<9;b++){const a=(b-4)*.12+Math.sin(t*.0007+b)*.02,bad=b===6
     for(let s=0;s<46;s++){const u=s/45,x=ox+u*w*.76,y=oy+Math.sin(a*6)*u*h*.4+Math.sin(u*5+P[1]+b)*8*u
      dot(x,y,1+u*1.6,bad?.9:.15+u*.5,bad?`rgba(224,83,61,${.3+u*.7})`:null)}}
-   dot(ox,oy,5,1,'#121715')
+   dot(ox,oy,5,1,dk?'#f1eee6':'#121715')
   }else{ /* ribbon */
    const A=w*.38,B=h*.26
    for(let j=0;j<40;j++){const v=j/39;for(let k=0;k<110;k++){const u=k/109,a=u*6.283+v*2.2+P[2]+t*.00025
     const x=w/2+A*Math.cos(a)*(.78+.2*Math.cos(v*6.28+P[0]))+14*Math.sin(3*a+v*5),y=h/2+B*Math.sin(a)+B*.5*Math.sin(2*a+v*5+P[1])+18*(v-.5)
-    dot(x,y,.5+.7*u,.2+.6*u,`rgba(0,${Math.round(90+80*v)},${Math.round(110+20*v)},${.2+.6*u})`)}}
+    dot(x,y,.5+.7*u,.2+.6*u,dk?`rgba(${Math.round(80+60*v)},${Math.round(190+30*v)},${Math.round(180+15*v)},${.25+.65*u})`:`rgba(0,${Math.round(90+80*v)},${Math.round(110+20*v)},${.2+.6*u})`)}}
   }
  }
  const loop=t=>{if(!document.body.contains(cv)){live.delete(cv);return}draw(t);if(!reduce)requestAnimationFrame(loop)}
- live.add(cv);requestAnimationFrame(loop)
+ cv.redraw=()=>draw(performance.now());live.add(cv);requestAnimationFrame(loop)
 }
 
 /* ---------- reveal ---------- */
@@ -1341,7 +1349,7 @@ window.v7techpost=function(extra){
 function filmShader(cv,btn){
  const gl=cv.getContext('webgl',{antialias:false});if(!gl)return
  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
- const fs=`precision highp float;uniform vec2 R;uniform float T,B,D;
+ const fs=`precision highp float;uniform vec2 R;uniform float T,B,D,K;
  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
@@ -1357,9 +1365,9 @@ function filmShader(cv,btn){
  void main(){vec2 fc=gl_FragCoord.xy;float cs=15.*D;
   vec2 ctr=(floor(fc/cs)+.5)*cs;
   vec3 cc=scene(ctr/R.y);float lum=dot(cc,vec3(.3,.59,.11));
-  float rad=cs*(.10+.36*smoothstep(.15,.8,1.-lum));
+  float rad=cs*(.10+.36*smoothstep(.15,.8,mix(1.-lum,lum+.25,K)));
   float dt=1.-smoothstep(rad-.8*D,rad+.6*D,length(fc-ctr));
-  vec3 paper=vec3(.98,.976,.96);
+  vec3 paper=mix(vec3(.98,.976,.96),vec3(.094,.094,.086),K);
   vec3 half_=mix(paper,cc,dt);
   float x=fc.x/R.x,d=abs(x-B),w=.11;
   float m=1.-smoothstep(w,w+.035,d);
@@ -1373,7 +1381,7 @@ function filmShader(cv,btn){
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr)
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
- const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uB=gl.getUniformLocation(pr,'B'),uD=gl.getUniformLocation(pr,'D')
+ const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uB=gl.getUniformLocation(pr,'B'),uD=gl.getUniformLocation(pr,'D'),uK=gl.getUniformLocation(pr,'K')
  let playing=!reduce,t=6,last=performance.now(),band=.68,target=null
  const host=cv.parentElement
  host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();target=(e.clientX-r.left)/r.width})
@@ -1384,7 +1392,7 @@ function filmShader(cv,btn){
   const dt=Math.min(.05,(now-last)/1000);last=now;if(playing)t+=dt
   const goal=target!=null?target:.56+.34*Math.sin(t*.22)
   band+=(goal-band)*Math.min(1,dt*(target!=null?6:2))
-  if(cv.getBoundingClientRect().bottom>0){gl.uniform2f(uR,w,h);gl.uniform1f(uT,t);gl.uniform1f(uB,band);gl.uniform1f(uD,dpr);gl.drawArrays(gl.TRIANGLES,0,3)}
+  if(cv.getBoundingClientRect().bottom>0){gl.uniform2f(uR,w,h);gl.uniform1f(uT,t);gl.uniform1f(uB,band);gl.uniform1f(uD,dpr);gl.uniform1f(uK,isDark()?1:0);gl.drawArrays(gl.TRIANGLES,0,3)}
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame)
  if(btn){const set=()=>{btn.setAttribute('aria-label',playing?'Pause animation':'Play animation');btn.innerHTML=playing?'<svg viewBox="0 0 16 16"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>':'<svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg>'};set();btn.onclick=()=>{playing=!playing;set()}}
@@ -1399,9 +1407,10 @@ function buildHome(){
  const top=news[0],topHook=plain(((top[4]||[])[0]||[])[1]||'')
  const years=posts.map(year).filter(Boolean).sort()
  const tracks=[
-  ['World Models','What happens next?','What a model must represent about a world — objects, motion, cause — to predict it, and how to check that the prediction rests on the right structure.',['World Model','World Model Evaluation','World Action Model','Diffusion Models','3D Vision'],'branches','alt'],
-  ['Video Anomaly Detection','Why was this flagged?','Opening a model’s visual encoder to ask which features carry real evidence of an anomaly, and which are incidental cues.',['VAD','Anomaly Detection','OOD Detection'],'signal','white'],
-  ['Deepfake Detection','What do generators get wrong?','The structure generated video fails to keep, and why detectors that learn shortcuts stop working.',['Deepfake','AIGV Detection','AI Image Detection'],'face','alt']]
+  ['World Models','What happens next?','What a model must represent about a world — objects, motion, cause — to predict it, and how to check that the prediction rests on the right structure.',['World Model','World Model Evaluation','Diffusion Models','3D Vision'],'branches','alt'],
+  ['VLA & World Action Models','How does prediction become action?','How a robot policy turns images and language into motion, and what it gains when it also predicts the future it is about to cause.',['VLA','World Action Model','Policy Learning','Data & Embodiment','Generalization','3D Perception','Tactile & Force','Memory','Real-time Inference','Reasoning'],'ribbon','white'],
+  ['Video Anomaly Detection','Why was this flagged?','Opening a model’s visual encoder to ask which features carry real evidence of an anomaly, and which are incidental cues.',['VAD','Anomaly Detection','OOD Detection'],'signal','alt'],
+  ['Deepfake Detection','What do generators get wrong?','The structure generated video fails to keep, and why detectors that learn shortcuts stop working.',['Deepfake','AIGV Detection','AI Image Detection'],'face','white']]
  const recent=['dreamzero','pi0','mva'].map(id=>posts.find(p=>p[0]===id)).filter(Boolean)
  const el=document.createElement('div');el.id='v7home'
  el.innerHTML=`
@@ -2121,4 +2130,68 @@ if(location.hash==='#vla-to-wam'||location.hash==='#tech')renderTech();
 @media(max-width:600px){.wm-flow{flex-direction:column;align-items:stretch}.wm-flow i{transform:rotate(90deg);align-self:center}.wm-brief{padding:14px}}
 </style>
 <style>#extra figure.wm-brief{display:block}#extra figure.wm-brief .wm-flow{width:100%}#extra figure.wm-brief figcaption{margin-top:12px}#extra table.num td:not(:first-child),#extra table.num th:not(:first-child){white-space:nowrap}</style><style>.v7-logo{letter-spacing:-.045em!important;animation:none!important;transform:none!important}</style></html>
-<style id="ti-vla">#extra figure.ti-fig{display:block!important}#extra .ti-fig>img,#extra .ti-fig>svg{display:block;width:100%;height:auto}#extra .ti-fig figcaption{margin-top:10px;text-align:left}#extra .ti-fig svg text{font-family:inherit}#extra .ti-bars{font-size:14px}#extra .ti-br{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;margin:8px 0}#extra .ti-br p{box-sizing:border-box;margin:2px 0!important;height:22px;text-align:right;padding-right:8px;font-size:12.5px!important;line-height:22px!important}#extra .ti-br em{font-style:normal;white-space:nowrap}#extra .ti-br p.g{background:#cfcbbf}#extra .ti-br p.a{background:#0b6e5c;color:#fff!important}@media(max-width:600px){#extra .ti-br{grid-template-columns:1fr;gap:2px}}</style>
+<style id="ti-vla">#extra figure.ti-fig{display:block!important}#extra .ti-fig>img,#extra .ti-fig>svg{display:block;width:100%;height:auto}#extra .ti-fig figcaption{margin-top:10px;text-align:left}#extra .ti-fig svg text{font-family:inherit}#extra .ti-bars{font-size:14px}#extra .ti-br{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;margin:8px 0}#extra .ti-br p{box-sizing:border-box;margin:2px 0!important;height:22px;text-align:right;padding-right:8px;font-size:12.5px!important;line-height:22px!important}#extra .ti-br em{font-style:normal;white-space:nowrap}#extra .ti-br p.g{background:#cfcbbf}#extra .ti-br p.a{background:#0b6e5c;color:#fff!important}@media(max-width:600px){#extra .ti-br{grid-template-columns:1fr;gap:2px}}</style><style id="dark">/* ===== dark mode (2026-12-30): its own warm charcoal palette, not an inversion ===== */
+html[data-theme=dark]{color-scheme:dark;
+ --bg:#181816;--paper:#262523;--surface:#22211f;--surface2:#302f2b;--ink:#f1eee6;--ink2:#d3cfc4;--muted:#aca89c;--faint:#918d82;--line:#35342f;--line2:#4b4942;
+ --brand:#62c9b3;--brand2:#8bdcca;--brand-soft:#1d3530;--mint:#1f312c;--deep:#8bdcca;--deep2:#62c9b3;--sheet:#f3f0e8}
+html[data-theme=dark] body>header{background:rgba(24,24,22,.88)!important}
+html[data-theme=dark] .v7-bar{background:rgba(24,24,22,.95)}
+html[data-theme=dark][data-view=home] body{background:var(--bg)!important}
+html[data-theme=dark] ::selection{background:#2f6d60;color:#fff}
+/* light-on-dark buttons need dark labels */
+html[data-theme=dark] :is(.h-btn:not(.ghost),.h-film-tx a){background:var(--ink)!important;color:#181816!important}
+html[data-theme=dark] :is(.h-btn:not(.ghost),.h-film-tx a):hover{background:#fff!important}
+html[data-theme=dark] :is(.v7-views,.v7-tags) button[aria-pressed=true]{color:#181816!important}
+html[data-theme=dark] body>main h1 em{background:linear-gradient(90deg,#62c9b3,#8bdcca 60%,#c3ece1);-webkit-background-clip:text;background-clip:text}
+/* raised surfaces */
+html[data-theme=dark] :is(.h-tile.white,.h-cell.white){background:#1f1e1c}
+html[data-theme=dark] .h-cell.ink,html[data-theme=dark] .v7-lead-art{background:#2a2925!important}
+html[data-theme=dark] :is(.h-news,.v7-nx,.v7-peek){background:var(--paper)}
+html[data-theme=dark] .v7-stat{background:rgba(38,37,35,.94)}
+html[data-theme=dark] :is(.v7-row,.v7-li):hover{background:rgba(255,255,255,.045)}
+html[data-theme=dark] .v7-chips button::after{color:#6f6c63}
+html[data-theme=dark] .v7-search input:focus{box-shadow:0 0 0 4px rgba(98,201,179,.18)}
+/* field colours are deep on paper: lift them so dots stay visible */
+html[data-theme=dark] :is(.v7-chips i,.v7-grp>h2 i,.v7-meta i){background:color-mix(in srgb,var(--c) 52%,#fff)}
+html[data-theme=dark] .v7-nx{border-top-color:color-mix(in srgb,var(--c) 52%,#fff)}
+/* covers and paper figures keep their own light sheet; only the glare is lowered */
+html[data-theme=dark] :is(.v7-plate,.h-thumbs span){background:var(--sheet)}
+html[data-theme=dark] :is(.v7-plate,.h-thumbs) :is(img,svg){filter:brightness(.92)}
+html[data-theme=dark] :is(#reader article,#extra article) img{background:#fff!important;filter:brightness(.9);border-color:transparent!important}
+/* small boxes inside articles */
+html[data-theme=dark] .wm-brief{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .wm-flow div{background:var(--paper);border-color:var(--line2)}
+html[data-theme=dark] :is(.wm-flow small,.wm-flow span,.wm-flow i,.wm-brief figcaption){color:var(--muted)}
+html[data-theme=dark] .wm-calc input{background:var(--bg);color:var(--ink);border-color:var(--line2)}
+html[data-theme=dark] #extra .ti-br p.g{background:#4b4942;color:var(--ink)!important}
+html[data-theme=dark] #extra .ti-br p.a{background:#2b8672;color:#fff!important}
+html[data-theme=dark] .ti-map [fill="#141413"]{fill:#f1eee6}
+html[data-theme=dark] .ti-map :is([fill="#5e5d59"],[fill="#8a887f"]){fill:#aca89c}
+html[data-theme=dark] .ti-map [fill="#a9a598"]{fill:#918d82}
+html[data-theme=dark] .ti-map [stroke="#cfcbbf"]{stroke:#4b4942}
+html[data-theme=dark] .ti-map [stroke="#5e5d59"]{stroke:#aca89c}
+html[data-theme=dark] .ti-map [stroke="#a9a598"]{stroke:#7d796f}
+html[data-theme=dark] .ti-map [fill="#0b6e5c"]{fill:#62c9b3}
+html[data-theme=dark] .ti-map [stroke="#0b6e5c"]{stroke:#62c9b3}
+/* switch */
+.v7-theme{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;flex:none}
+.v7-theme:hover{color:var(--ink);background:var(--surface)}
+.v7-theme:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.v7-theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* older layers hard-code dark text: reset it inside articles */
+html[data-theme=dark] :is(#reader article,#extra article){color:var(--ink2)!important}
+html[data-theme=dark] :is(#reader,#extra) article :is(p,li,td,th,summary,details,figure,figcaption,.formula,.formula *,.wm-flow *,.guide-scroll *,small,sub,sup,div,span):not(a):not(a *):not(.ti-br *){color:inherit}
+html[data-theme=dark] #reader article :is(details,summary,figure,.formula,.formula *,table,th,td,small,div:not(.v7-nx),span,sub,sup):not(a *){color:var(--ink2)!important}
+html[data-theme=dark] :is(#reader,#extra) article :is(th,summary,strong){color:var(--ink)!important}
+html[data-theme=dark] :is(#reader,#extra) article a:not(.v7-nx):not(.h-btn){color:var(--brand)!important}
+html[data-theme=dark] #extra article :is(p,li,td,figure,.wm-flow) b{color:var(--brand)!important}
+html[data-theme=dark] :is(#reader,#extra) .guide-scroll{background:var(--paper)!important}
+html[data-theme=dark] #reader :is(.subhead,.subhead *,.field-source,.field-source *){color:var(--muted)!important}
+html[data-theme=dark] #reader a.current{background:var(--surface2)!important;color:var(--ink)!important}
+html[data-theme=dark] .v7-views button[aria-pressed=true]{background:none!important;color:var(--ink)!important}
+html[data-theme=dark] body>header{border-bottom-color:var(--line)!important}
+html[data-theme=dark] #reader :is(aside,aside *,#chapters,#side,#side *,details){border-color:var(--line)!important}
+html[data-theme=dark] #extra .ti-br p.a{background:#23705f}
+/* drawn covers sit on the light sheet, so their labels stay dark */
+html[data-theme=dark] :is(.v7-plate,.h-thumbs) svg text{fill:#141413}
+</style>
